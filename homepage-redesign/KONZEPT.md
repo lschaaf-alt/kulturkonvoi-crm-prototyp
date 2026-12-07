@@ -1,7 +1,7 @@
 # Kultur.Konvoi – Homepage-Relaunch
 
 **Konzept für Struktur, automatisierte Inhalte (Social Feed und Events) und die Spendenstrategie**
-Stand: 07.12.2026 · Prototyp: [`index.html`](./index.html). Die Datei lässt sich direkt im Browser öffnen.
+Stand: 07.12.2026 · Quellen: kulturkonvoi.com, Presse, Instagram und der interne Canva-OnePager „OnePager_KulturKonvoi_Master“ (51 Seiten) · Prototyp: [`index.html`](./index.html). Die Datei lässt sich direkt im Browser öffnen.
 
 ---
 
@@ -32,6 +32,7 @@ Startseite heute: Video-Hero → „Wir machen was Schönes.“ → Newsletter �
    - In der Presse zusätzlich noch *Bamberg:UA e.V.* (Konvois 2024)
 
    → Wer spenden will, weiß nicht, an wen. Das kostet Vertrauen und Spenden.
+   Auch im OnePager stehen für denselben Zweck zwei Konten: Der „Rettungswagen-Konvoi 2026“ läuft über die gUG, der „Rettungswagen-Konvoi Jänner 2027“ über *Nicht reden. Machen! e.V.*
 2. **Keine Online-Spende.** Es gibt weder PayPal noch Karte oder Lastschrift, nur IBAN zum Abtippen.
 3. **Der Newsletter-Block ist leer.** Es gibt eine Überschrift „Bleib verbunden.“, aber kein Formular.
 4. **Keine Links zu Social Media.** Instagram und LinkedIn sind nirgends verlinkt, obwohl die FAQ dazu auffordert, den Kanälen zu folgen.
@@ -54,7 +55,8 @@ Jede Sektion hat eine Aufgabe. Die Reihenfolge folgt dem Weg *Emotion → Beweis
 | 5 | **Projekte**: 3 große Bildkarten, jede mit eigenem **Spenden-Link**, der den Zweck vorauswählt | Orientierung, Spenden mit Zweck | CMS |
 | 6 | **Events**: kommende Termine (Filter Stadion/Festival/Konferenz/Camp, „+ Kalender“ als .ics, Tickets) + **automatischer Rückblick** | Aktualität, Besuch vor Ort | Event-Feed |
 | 7 | **„Was gerade passiert.“**: Social Wall aus LinkedIn, Instagram und Presse, filterbar | Bewegung auf der Seite, soziale Bestätigung | Social-Feed |
-| 8 | **VoiceOn buchen** (B2B): Zitat, Reichweitenzahlen, Ansprechpartnerinnen | Anfragen von Vereinen, Festivals, Unternehmen | CMS |
+| 8 | **VoiceOn buchen** (B2B): Formate als Tabs (Stadion ~8 Min., Festival, Konferenz/VoiceOn.plus 18–20 Min., Weihnachtsfeier), Technik in einem Satz, Referenzen | Anfragen von Vereinen, Festivals, Unternehmen | CMS |
+| 8b | **Videothek „Sieh selbst.“**: echte YouTube-Videos aus dem OnePager (SC Freiburg, Mainz 05, SAP Garden, Security-Konferenz …), laden erst beim Klick | Emotion, Beweis | CMS (Video-IDs) |
 | 9 | **Spenden**: Formular mit Beträgen, einmalig/monatlich, Zweck, PayPal/Karte/GiroCode, Spendenbarometer | Umsatz | Spendentool |
 | 10 | **Partner**: Logo-Laufband | Vertrauen | CMS |
 | 11 | **Mitmachen / Partner werden / Newsletter** (mit Interessen-Auswahl) | Community aufbauen | Newsletter-Tool → CRM |
@@ -160,17 +162,30 @@ Bei VoiceOn sitzen **350.000 Menschen live** im Publikum. Das ist euer stärkste
 - **Kurze URL** für Moderation und Stadionsprecher: `kulturkonvoi.com/freiburg`
 - Über die Event-Parameter in der Spenden-URL lässt sich auswerten, **welches Event wie viel gebracht hat**. Das sind starke Argumente für Partner und Sponsoren.
 
-### 4.4 Spenden-Erlebnis (Conversion)
+### 4.4 VoiceOn-Buchungen als zweite Einnahmequelle
+
+Der OnePager zeigt bereits ein starkes Modell: **Jede Buchung wird in Wirkung übersetzt.** Beispiel VoiceOn Christmas:
+4.500 € = 4 Camp-Patenschaften · 8.500 € = ein halber Rettungswagen · 15.000 € = ein halbes SurfCamp.
+
+Auf der Website:
+- Die Formate stehen mit dieser „Buchung = Wirkung“-Logik im Bereich **VoiceOn buchen** (im Prototyp beim Tab „Weihnachtsfeier“ umgesetzt).
+- Eigene Unterseite **„Für Unternehmen“** mit Paketen: VoiceOn-Buchung, Rettungswagen-Patenschaft (17.000 €), Camp-Patenschaften (1.125 € je Jugendlichem). Mit Anfrageformular, das direkt ins KK-CRM schreibt.
+- Den Kunden-Vorschlägen im OnePager (Konferenzen, Städte, Vereine) liegen dieselben Bausteine zugrunde. Auf die Website gehören nur die **allgemeinen Formate und veröffentlichte Referenzen**, keine Kundennamen aus Angeboten oder Kontaktlisten.
+
+### 4.5 Spenden-Erlebnis (Conversion)
 
 - **Vorauswahl 50 €** (Ankereffekt), dazu 25 / 100 / 250 € und ein freier Betrag.
-- **Wirkungs-Hinweise am Betrag:** „100 € = …“. **Nur mit echten Kalkulationen befüllen.** Im Prototyp sind die Texte als *Beispiel* markiert.
+- **Wirkungs-Hinweise am Betrag**, berechnet aus echten Zahlen aus dem OnePager:
+  - Rettungswagen: **~17.000 €** (15.000–20.000 €). Der erste Wagen war 14 Monate bei Bachmut im Einsatz und hat **über 1.400 Menschen** gerettet, im Schnitt **4 pro Tag**. Ein Hinweis lautet etwa „250 € sind 1,5 % eines Rettungswagens“.
+  - Camp-Patenschaft: **~1.125 €** pro Jugendlichem (4.500 € = 4 Patenschaften), ein ganzes SurfCamp kostet ~30.000 €. Programm: 6 Wochen Online-Vorbereitung mit der Klitschko Foundation (Flourish-Projekt) und 2 Wochen SurfCamp.
+  - Überschüsse gehen laut OnePager in **Stromgeneratoren für den Winter**. Das ist ein guter Text für „wo am dringendsten gebraucht“.
 - **Monatlich als Option direkt oben**, nicht versteckt. Dauerspenden sind planbar und viel mehr wert.
 - **Projektkarten führen direkt zum Formular**, der Zweck ist schon gewählt.
-- **Spendenbarometer** für ein konkretes Ziel („Rettungswagen Nr. 19“): Konkrete Ziele werden deutlich besser angenommen als allgemeine Bitten.
+- **Spendenbarometer** für ein konkretes Ziel, nämlich den **Konvoi im Januar 2027** bzw. „Rettungswagen Nr. 19 – 17.000 €“: Konkrete Ziele werden deutlich besser angenommen als allgemeine Bitten. Hinweis „Mitfahren möglich“ auf der Konvoi-Seite.
 - **Vertrauen:** gemeinnützig, Spendenbescheinigung, jährlicher Wirkungsbericht und eine Seite **„Transparenz“** (Mittelverwendung, Freistellungsbescheid, Ansprechpartner). Eine Initiative wie die *Initiative Transparente Zivilgesellschaft* bietet sich dafür an.
 - **Bis 300 €** genügt für das Finanzamt der Kontoauszug oder PayPal-Beleg (vereinfachter Zuwendungsnachweis). Darüber wird die Zuwendungsbestätigung automatisch verschickt.
 
-### 4.5 Nach der Spende: Bindung über das KK-CRM
+### 4.6 Nach der Spende: Bindung über das KK-CRM
 
 Hier schließt sich der Kreis zum **KK-CRM-Prototyp** in diesem Repository:
 
@@ -179,10 +194,11 @@ Hier schließt sich der Kreis zum **KK-CRM-Prototyp** in diesem Repository:
 3. Automatische Strecke: Danke-Mail → nach 4 Wochen ein Update zum Projekt („Rettungswagen Nr. 19 ist unterwegs“) → Einladung zum nächsten VoiceOn in der Nähe.
 4. Ab einem Schwellenwert (z. B. > 500 € oder Unternehmensspende) bekommt das Team eine **Benachrichtigung im CRM** für den persönlichen Kontakt (passt zur Benachrichtigungsfunktion des CRM-Prototyps).
 
-### 4.6 Datenschutz
+### 4.7 Datenschutz
 
 - Das PayPal- bzw. Spendentool-Widget wird **erst beim Klick** geladen. So bleibt der Seitenaufruf ohne Cookies von Dritten.
 - jQuery vom Google-CDN entfernen, Fonts weiterhin selbst hosten.
+- YouTube-Videos per Zwei-Klick-Lösung über youtube-nocookie.com einbinden, Vorschaubilder lokal speichern.
 - In der Datenschutzerklärung die Zahlungsanbieter, den Newsletter-Anbieter und den Social-Aggregator nennen.
 
 ---
@@ -212,15 +228,15 @@ Hier schließt sich der Kreis zum **KK-CRM-Prototyp** in diesem Repository:
 2. Wie soll mit *European Utopia e.V.* und *Nicht reden. Machen! e.V.* umgegangen werden (Mittelweitergabe oder Kooperationsvertrag)?
 3. Welches Spendentool soll es werden (Twingle, FundraisingBox oder Stripe)?
 4. Wer legt die LinkedIn-Unternehmensseite an und betreut sie?
-5. Echte Wirkungsbeträge: Was kostet ein Camp-Platz, was ein Rettungswagen inklusive Überführung?
+5. Sind die Zahlen aus dem OnePager (17.000 € pro Rettungswagen, 1.125 € pro Camp-Patenschaft) freigegeben für die Website? Gibt es schon ein festes Datum für den Konvoi im Januar 2027?
 
 ---
 
 ## 6. Hinweise zum Prototyp
 
 - Bilder, Logo, Video und Partnerlogos werden **direkt von kulturkonvoi.com** geladen.
-- Echte Daten: Kennzahlen, Projekttexte, alle Termine 2026 im Rückblick, Ansprechpartnerinnen, Partner.
-- **Gelb markiert = Platzhalter:** kommende Termine (für 2027 gibt es noch keine öffentlichen Termine), Social-Karten (Texte als Beispiel, Links führen zum echten Instagram-Profil bzw. zu den echten Presseartikeln), Spendenbarometer, Wirkungsbeträge, PayPal-Button-ID.
+- Echte Daten: Kennzahlen, Projekttexte, alle Termine 2026 im Rückblick, Konvoi Januar 2027, VoiceOn-Formate, Technik, Referenzen, Videos, Kosten pro Rettungswagen und Camp-Patenschaft (aus dem OnePager), Ansprechpartnerinnen, Partner.
+- **Gelb markiert = Platzhalter:** weitere kommende Termine 2027, Stand des Spendenbarometers, PayPal-Button-ID, Ziel-Konto. Die Social-Karten verlinken auf echte Instagram-Posts und Presseartikel, ihre Texte sind aber formuliert und werden im Livebetrieb vom Feed ersetzt.
 - Der GiroCode-QR wird im Browser aus Betrag und Zweck erzeugt (lädt eine kleine QR-Bibliothek von jsDelivr).
 
 ### Quellen der Recherche
@@ -231,4 +247,5 @@ Hier schließt sich der Kreis zum **KK-CRM-Prototyp** in diesem Repository:
 - [BundesligaWIRKT – VoiceOn for Ukraine geht in die zweite Runde](https://bundesliga-wirkt.de/voiceon-for-ukraine-geht-in-die-zweite-runde)
 - [The European – Kultur.Konvoi: mehr als ein Hilfsprojekt](https://www.theeuropean.de/politik/ukraine-kulturkonvoi-mehr-ein-als-hilfsprojekt)
 - [Bamberg:UA – Kultur.Konvoi (2024)](https://bamberg-ua.de/2024/10/07/kultur-konvoi-2-2/)
+- Canva-OnePager „OnePager_KulturKonvoi_Master“ (intern, 51 Seiten)
 - [Eventbrite – Kultur.Konvoi Connect Sommerfest](https://www.eventbrite.de/e/kulturkonvoi-connect-sommerfest-bei-pripares-tickets-1991977692902)

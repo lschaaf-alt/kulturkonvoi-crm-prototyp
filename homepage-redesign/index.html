@@ -162,6 +162,33 @@ section{position:relative}
 .voiceon .stats b{display:block;font-size:40px;color:var(--cyan-light);font-weight:800;line-height:1}
 .voiceon .stats span{font-size:14px;opacity:.8}
 
+/* ── Formate (Tabs) ── */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 24px}
+.tabs button{border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.tabs button.active{background:var(--cyan);border-color:var(--cyan);color:var(--teal-900)}
+.fmt{display:none}.fmt.active{display:block}
+.fmt p{opacity:.88;margin:0 0 14px}
+.fmt .meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+.fmt .meta span{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.tech{margin-top:26px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:14px;opacity:.8}
+.refs{margin-top:72px;border-top:1px solid rgba(255,255,255,.12);padding-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:24px;font-size:15px}
+.refs b{display:block;color:var(--cyan-light);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.refs span{opacity:.85}
+
+/* ── Videothek ── */
+.videos{background:#fff}
+.vgrid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:220px;gap:16px}
+.vid{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--teal-900);cursor:pointer;border:0;padding:0;color:#fff;text-align:left;font-family:inherit}
+.vid:first-child{grid-row:span 2}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .6s ease,opacity .3s}
+.vid:hover img{transform:scale(1.05);opacity:1}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(15,44,49,.9))}
+.vid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--red);display:grid;place-items:center;font-size:22px;padding-left:4px}
+.vid .cap{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;font-weight:800;font-size:16px;line-height:1.25}
+.vid .cap small{display:block;font-weight:600;opacity:.75;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.vnote{font-size:13px;color:var(--ink-soft);margin-top:14px}
+
 /* ── Spenden ── */
 .donate{background:linear-gradient(160deg,var(--teal-800),var(--teal-900));color:#fff}
 .donate-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
@@ -240,6 +267,9 @@ footer a:hover{color:var(--cyan-light)}
   .next-card{justify-self:start}
   .impact-grid{grid-template-columns:repeat(2,1fr)}
   .projects{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+  .vid:first-child{grid-column:1/-1;grid-row:span 1;min-height:220px}
+  .refs{grid-template-columns:1fr}
   .project{min-height:440px}
   .event{grid-template-columns:80px 1fr;gap:18px;padding:18px}
   .event-actions{grid-column:1/-1;justify-content:flex-start}
@@ -269,6 +299,7 @@ footer a:hover{color:var(--cyan-light)}
       <a href="#projekte">Projekte</a>
       <a href="#events">Events</a>
       <a href="#live">Aktuelles</a>
+      <a href="#videos">Videos</a>
       <a href="#voiceon">VoiceOn buchen</a>
       <a href="#mitmachen">Mitmachen</a>
     </nav>
@@ -342,17 +373,17 @@ footer a:hover{color:var(--cyan-light)}
         <div class="project-body">
           <span class="tag">Kinder & Jugend</span>
           <h3>Mental Health-Camps</h3>
-          <p>Einfach abtauchen. Wellen reiten. Lachen. Ein echter Sommer – mit therapeutischer Begleitung.</p>
-          <div class="project-links"><a href="#">Mehr erfahren →</a><a class="donate-link" href="#spenden" data-purpose="camp">♥ Camp-Platz ermöglichen</a></div>
+          <p>6 Wochen Online-Vorbereitung, 2 Wochen am Meer – gemeinsam mit der Klitschko Foundation. Ein echter Sommer mit therapeutischer Begleitung.</p>
+          <div class="project-links"><a href="#">Mehr erfahren →</a><a class="donate-link" href="#spenden" data-purpose="camp">♥ Patenschaft übernehmen</a></div>
         </div>
       </article>
       <article class="project reveal">
         <img src="https://kulturkonvoi.com/wp-content/uploads/2025/11/kultur-konvoi_teaser_konvois.webp" alt="Rettungswagen-Konvoi" loading="lazy">
-        <div class="project-stat"><b>15k+</b>Menschen transportiert</div>
+        <div class="project-stat"><b>~4</b>Menschen pro Tag & Wagen gerettet</div>
         <div class="project-body">
           <span class="tag">Soforthilfe</span>
           <h3>Konvois</h3>
-          <p>Gemeinsam mit Künstler*innen bringen wir Rettungswagen in die Ukraine. Sie retten täglich Leben.</p>
+          <p>18 Rettungswagen sind schon im Einsatz. Unser erster rettete in 14 Monaten bei Bachmut über 1.400 Menschen. Nächster Konvoi: Januar 2027.</p>
           <div class="project-links"><a href="#">Mehr erfahren →</a><a class="donate-link" href="#spenden" data-purpose="konvoi">♥ Rettungswagen Nr. 19</a></div>
         </div>
       </article>
@@ -403,24 +434,60 @@ footer a:hover{color:var(--cyan-light)}
   </div>
 </section>
 
-<!-- ═══ VOICEON B2B ═══ -->
+<!-- ═══ VOICEON BUCHEN ═══ -->
 <section class="voiceon section" id="voiceon">
-  <div class="wrap voiceon-grid">
+  <div class="wrap">
+  <div class="voiceon-grid">
     <img src="https://kulturkonvoi.com/wp-content/uploads/2025/11/kulturkonvoi_events_hero01.webp" alt="VoiceOn bei einem Event" loading="lazy">
     <div>
-      <span class="eyebrow">VoiceOn für euer Stadion, Festival, Unternehmen</span>
-      <p class="quote">„In einer Zeit, in der Bilder lügen und Nachrichten spalten, ist gemeinsame Wirklichkeit unser wirkungsvollstes Gegenmittel.“</p>
-      <div class="stats">
-        <div><b>32</b><span>Live-Sessions 2025</span></div>
-        <div><b>350k</b><span>Besucher*innen live</span></div>
-        <div><b>2,5 Mio.</b><span>Reichweite Social Media</span></div>
+      <span class="eyebrow">VoiceOn buchen</span>
+      <p class="quote">Ein digitales Fenster, das sich für ein paar Minuten zwischen zwei Realitäten öffnet.</p>
+      <p style="opacity:.85;margin:0">Bidirektional: Die Künstler*innen sehen und hören euer Publikum, euer Publikum sieht und hört sie. Ein Song, ein Gespräch, ein gemeinsamer Moment.</p>
+      <div class="tabs" id="fmtTabs">
+        <button class="active" data-t="stadion">Stadion & Arena</button>
+        <button data-t="festival">Festival</button>
+        <button data-t="business">Konferenz & Unternehmen</button>
+        <button data-t="xmas">Weihnachtsfeier</button>
       </div>
-      <div class="hero-ctas">
+      <div class="fmt active" data-t="stadion">
+        <p>Ukrainische Musiker*innen performen live auf den LED-Wänden und über die Stadionlautsprecher. Ein Teammitglied moderiert, kurzes Gespräch, dann ein gemeinsam ausgewählter Song – das Stadion singt mit.</p>
+        <div class="meta"><span>⏱ ca. 8 Minuten</span><span>SC Freiburg · Borussia-Park · SAP Garden</span></div>
+      </div>
+      <div class="fmt" data-t="festival">
+        <p>Als Supportact oder Moment zwischen den Acts: Musik live aus der Ukraine auf die Hauptbühne, Nebenbühne oder Hausfassade – politisch und poetisch zugleich.</p>
+        <div class="meta"><span>Taubertal · Superbloom · Pinot & Rock · OpenAir St. Gallen</span></div>
+      </div>
+      <div class="fmt" data-t="business">
+        <p><b>VoiceOn.plus</b>: Eine Moderation auf der Bühne, eine Künstlerin live aus einem Schutzraum, dazu Expert*innen oder ein Unternehmen aus der Ukraine. Musik öffnet den Raum, danach geht es um Resilienz, Sicherheit, Wiederaufbau und Zusammenarbeit.</p>
+        <div class="meta"><span>⏱ 18–20 Minuten</span><span>keine Folien</span><span>Sparkscon · Ludwig-Erhard-Gipfel · Cyber Security</span></div>
+      </div>
+      <div class="fmt" data-t="xmas">
+        <p><b>VoiceOn Christmas</b>: Alex Mazitov live aus Kharkiv auf eurer Weihnachtsfeier. Zwei, drei Songs, ein Gespräch über Weihnachten in der Ukraine – und „Carol of the Bells“, dessen Melodie aus Kyjiw stammt. Jeder Euro fließt in unsere Projekte.</p>
+        <div class="meta"><span>4.500 € = 4 Camp-Patenschaften</span><span>8.500 € = ½ Rettungswagen</span><span>15.000 € = ½ SurfCamp</span></div>
+      </div>
+      <div class="hero-ctas" style="margin-top:22px">
         <a class="btn btn-light" href="#">VoiceOn anfragen</a>
-        <a class="btn btn-ghost" href="#">Partner werden</a>
+        <a class="btn btn-ghost" href="#videos">Videos ansehen</a>
       </div>
-      <p style="opacity:.7;font-size:14px;margin-top:20px">Sport: Carmen Höfflin · Festivals, Konferenzen & Unternehmen: Isabel Brugger</p>
+      <p class="tech">Technik? Bringen wir mit: die portable Kultur.Konvoi-Anschlussbox (HDMI, SDI, XLR) plus Publikumskamera und -mikro. Ihr braucht Leinwand oder LED-Wand, PA und 20 Mbit/s Internet.<br>Sport: Carmen Höfflin · Festivals, Konferenzen & Unternehmen: Isabel Brugger</p>
     </div>
+  </div>
+  <div class="refs">
+    <div><b>Stadien & Arenen</b><span>SC Freiburg · Borussia Mönchengladbach · 1. FSV Mainz 05 · FC Bayern Basketball · VfL Bochum · VfL Osnabrück · Würzburg Basketball · Trier Basketball</span></div>
+    <div><b>Festivals & Bühnen</b><span>Taubertal · Superbloom · Pinot & Rock · OpenAir St. Gallen · Noisehausen · Loud Aid · Schlosslichtspiele Karlsruhe · DOKFest München · Sparkscon</span></div>
+  </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEOTHEK ═══ -->
+<section class="videos section" id="videos">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Videos</span><h2 style="margin-top:16px">Sieh selbst.</h2></div>
+      <p class="lead">Momente aus Stadien, von Festivals und Konferenzen. Die Videos laden erst beim Klick – ohne YouTube-Cookies vorab.</p>
+    </div>
+    <div class="vgrid" id="vgrid"></div>
+    <p class="vnote">Im Livebetrieb: Vorschaubilder lokal speichern, Player über youtube-nocookie.com erst nach Klick.</p>
   </div>
 </section>
 
@@ -435,12 +502,13 @@ footer a:hover{color:var(--cyan-light)}
         <li><span>Gemeinnützig – Spendenbescheinigung automatisch per E-Mail</span></li>
         <li><span>PayPal, Karte, Apple Pay, SEPA-Lastschrift oder Überweisung</span></li>
         <li><span>Monatlich als <b>Konvoi-Crew</b> – jederzeit kündbar</span></li>
+        <li><span>Unternehmen: ganzen Rettungswagen (17.000 €) oder Camp-Patenschaften (1.125 € pro Jugendlichem) übernehmen</span></li>
         <li><span>Jährlicher Wirkungsbericht: wohin jeder Euro geflossen ist</span></li>
       </ul>
       <div class="barometer reveal">
-        <div class="row"><span>Rettungswagen Nr. 19</span><span id="baroVal">0 €</span></div>
+        <div class="row"><span>Konvoi Januar 2027 · Rettungswagen Nr. 19</span><span id="baroVal">0 €</span></div>
         <div class="bar"><i id="baroBar"></i></div>
-        <small>Ziel: 25.000 € · <span class="proto">Beispielwerte</span> – im Livebetrieb aus dem Spendentool</small>
+        <small>Ein einsatzfähiger Rettungswagen kostet rund 17.000 € · Stand: <span class="proto">Beispielwert</span> – im Livebetrieb live aus dem Spendentool</small>
       </div>
     </div>
 
@@ -462,7 +530,7 @@ footer a:hover{color:var(--cyan-light)}
       <select id="purpose">
         <option value="general">Wo am dringendsten gebraucht</option>
         <option value="konvoi">Konvois – Rettungswagen</option>
-        <option value="camp">Mental Health-Camps</option>
+        <option value="camp">Mental Health-Camps – Patenschaft</option>
         <option value="voiceon">VoiceOn – Künstler*innen fair bezahlen</option>
       </select>
       <div class="pay">
@@ -562,20 +630,23 @@ footer a:hover{color:var(--cyan-light)}
   {"date":"2026-07-25","title":"GrandJam Dresden","where":"Dresden","type":"festival"},
   {"date":"2026-07-25","title":"Noisehausen Festival","where":"Noisehausen","type":"festival"},
   {"date":"2026-08-07","title":"Taubertal Festival","where":"Rothenburg ob der Tauber","type":"festival"},
+  {"date":"2026-11-27","title":"„Stayin' Alive“ – VoiceOn.plus","where":"Die Zentrale Notaufnahme, Freiburg – Schalte nach Kharkiv & Kyjiw","type":"konferenz"},
+  {"date":"2027-01-15","month":true,"title":"Rettungswagen-Konvoi","where":"Deutschland → Ukraine · Mitfahren möglich – meldet euch!","type":"camp","cta":"#spenden","ctaLabel":"Konvoi unterstützen"},
   {"date":"2027-02-20","title":"VoiceOn im Stadion","where":"Beispiel-Eintrag – hier steht der nächste echte Termin","type":"stadion","example":true,"tickets":"#"},
-  {"date":"2027-03-12","title":"VoiceOn Special: Business & Haltung","where":"Beispiel-Eintrag – Konferenz-Format","type":"konferenz","example":true},
   {"date":"2027-05-15","end":"2027-05-29","title":"Viertes Mental Health-SurfCamp","where":"Beispiel-Eintrag – Atlantikküste","type":"camp","example":true}
 ]
 </script>
 <script type="application/json" id="feedData">
 [
   {"src":"ig","date":"2026-11-20","img":"https://kulturkonvoi.com/wp-content/uploads/2025/11/kulturkonvoi_events_hero02.webp","text":"Gänsehaut im Stadion: Tausende Handylichter für eine Live-Schalte aus dem Bunkerstudio.","url":"https://www.instagram.com/kultur.konvoi/"},
-  {"src":"li","date":"2026-11-14","text":"Warum Unternehmen VoiceOn auf ihre Konferenzbühne holen – und was danach in den Teams passiert.","author":"Kultur.Konvoi Team","url":"#"},
-  {"src":"pr","date":"2026-04-04","img":"https://kulturkonvoi.com/wp-content/uploads/2025/11/kulturkonvoi_events_mood01.webp","text":"SC Freiburg: Zeichen der Solidarität für die Partnerstadt Lviv – VoiceOn im Europa-Park Stadion.","author":"scfreiburg.com","url":"https://www.scfreiburg.com/aktuell/nachrichten/verein/2025/26/zeichen-der-solidaritaet-fuer-freiburgs-partnerstadt-lviv/"},
+  {"src":"li","date":"2026-11-14","text":"Warum Unternehmen VoiceOn.plus auf ihre Konferenzbühne holen – und was danach in den Teams passiert.","author":"Kultur.Konvoi Team","url":"#"},
+  {"src":"ig","date":"2026-05-03","img":"https://kulturkonvoi.com/wp-content/uploads/2025/11/kulturkonvoi_events_mood01.webp","text":"VoiceOn im Borussia-Park: ein ganzes Stadion singt mit der Ukraine.","url":"https://www.instagram.com/p/DJUTyyooROt/"},
+  {"src":"pr","date":"2026-04-04","text":"SC Freiburg: Zeichen der Solidarität für die Partnerstadt Lviv – VoiceOn im Europa-Park Stadion.","author":"scfreiburg.com","url":"https://www.scfreiburg.com/aktuell/nachrichten/verein/2025/26/zeichen-der-solidaritaet-fuer-freiburgs-partnerstadt-lviv/"},
   {"src":"ig","date":"2026-05-30","img":"https://kulturkonvoi.com/wp-content/uploads/2025/11/kultur-konvoi_teaser_surfcamp.webp","text":"Camp Nr. 3 ist vorbei. Was bleibt: Wellen, Lachen und das Gefühl „Ich kann. Ich bin. Ich gehöre dazu.“","url":"https://www.instagram.com/kultur.konvoi/"},
   {"src":"li","date":"2026-10-22","text":"Zwei Live-Schalten in die Ukraine auf einer Finanz-Konferenz: eine Künstlerin, ein Unternehmen im Kriegsgebiet. Wirtschaft trifft Wirklichkeit.","author":"Rüdiger Linhof","url":"#"},
   {"src":"pr","date":"2026-09-01","text":"1. FC Nürnberg: Mit Kultur.Konvoi und VoiceOn – Live-Schalte im Stadionprogramm nach Charkiw.","author":"fcn.de","url":"https://www.fcn.de/news/artikel/mit-kulturkonvoi-und-voiceon-live-schalte-im-stadionprogramm-nach-charkiw"},
-  {"src":"ig","date":"2026-03-01","img":"https://kulturkonvoi.com/wp-content/uploads/2025/11/kulturkonvoi_hero_rettungswagen.webp","text":"Rettungswagen Nr. 18 ist angekommen. Danke an alle Bands und Fans, die das möglich gemacht haben!","url":"https://www.instagram.com/kultur.konvoi/"}
+  {"src":"ig","date":"2026-11-02","img":"https://kulturkonvoi.com/wp-content/uploads/2025/11/kulturkonvoi_hero_rettungswagen.webp","text":"Der nächste Konvoi startet im Januar 2027. Ein Rettungswagen kostet rund 17.000 € – hilf mit!","url":"https://www.instagram.com/kultur.konvoi/"},
+  {"src":"ig","date":"2025-07-20","text":"VoiceOn beim Pinot & Rock Festival – Musik live aus der Ukraine auf der Festivalbühne.","url":"https://www.instagram.com/reel/DMUkWVRIV-M/"}
 ]
 </script>
 
@@ -607,9 +678,9 @@ footer a:hover{color:var(--cyan-light)}
   function renderUpcoming(f){
     var list=upcoming.filter(function(e){return f==='all'||e.type===f});
     $('#upcoming').innerHTML=list.length?list.map(function(e){var x=d(e.date);return '<article class="event reveal in">'+
-      '<div class="event-date"><b>'+x.getDate()+'</b><span>'+MON[x.getMonth()]+' '+String(x.getFullYear()).slice(2)+'</span></div>'+
+      (e.month?'<div class="event-date"><b style="font-size:22px">'+MON[x.getMonth()]+'</b><span>'+x.getFullYear()+'</span></div>':'<div class="event-date"><b>'+x.getDate()+'</b><span>'+MON[x.getMonth()]+' '+String(x.getFullYear()).slice(2)+'</span></div>')+
       '<div><span class="tag">'+TYPE[e.type]+'</span> '+(e.example?'<span class="proto">Beispiel</span>':'')+'<h3>'+e.title+'</h3><div class="where">'+(e.end?fmt(e.date)+' – '+fmt(e.end)+' · ':'')+e.where+'</div></div>'+
-      '<div class="event-actions"><a class="btn btn-outline" download="kulturkonvoi-event.ics" href="'+ics(e)+'">+ Kalender</a>'+(e.tickets?'<a class="btn btn-dark" href="'+e.tickets+'">Tickets</a>':'')+'</div></article>'}).join('')
+      '<div class="event-actions"><a class="btn btn-outline" download="kulturkonvoi-event.ics" href="'+ics(e)+'">+ Kalender</a>'+(e.tickets?'<a class="btn btn-dark" href="'+e.tickets+'">Tickets</a>':'')+(e.cta?'<a class="btn btn-donate" href="'+e.cta+'" data-purpose="konvoi">'+e.ctaLabel+'</a>':'')+'</div></article>'}).join('')
       :'<div class="empty">Gerade keine Termine in dieser Kategorie. Newsletter abonnieren – wir sagen Bescheid.</div>';
   }
   renderUpcoming('all');
@@ -620,16 +691,17 @@ footer a:hover{color:var(--cyan-light)}
   /* Hero: nächstes Event + Countdown */
   var next=upcoming[0], nc=$('#nextCard');
   if(next){
-    nc.innerHTML='<div class="live"><span class="dot"></span>Nächster Termin '+(next.example?'<span class="proto">Beispiel</span>':'')+'</div><h3>'+next.title+'</h3><div class="meta">'+fmt(next.date)+' · '+next.where+'</div>'+
+    nc.innerHTML='<div class="live"><span class="dot"></span>Nächster Termin '+(next.example?'<span class="proto">Beispiel</span>':'')+'</div><h3>'+next.title+'</h3><div class="meta">'+(next.month?'Januar '+d(next.date).getFullYear():fmt(next.date))+' · '+next.where+'</div>'+
       '<div class="countdown"><div><b id="cdD">0</b><span>Tage</span></div><div><b id="cdH">0</b><span>Std</span></div><div><b id="cdM">0</b><span>Min</span></div><div><b id="cdS">0</b><span>Sek</span></div></div>'+
       '<a class="btn btn-light" style="width:100%;justify-content:center" href="#events">Alle Termine</a>';
-    var target=d(next.date).getTime()+18*3600e3;
+    var target=(next.month?new Date(d(next.date).getFullYear(),d(next.date).getMonth(),1):d(next.date)).getTime()+(next.month?0:18*3600e3);
     (function tick(){var r=Math.max(0,target-Date.now());$('#cdD').textContent=Math.floor(r/864e5);$('#cdH').textContent=Math.floor(r/36e5)%24;$('#cdM').textContent=Math.floor(r/6e4)%60;$('#cdS').textContent=Math.floor(r/1e3)%60;setTimeout(tick,1000)})();
   } else nc.style.display='none';
 
   /* Ticker */
   var tick=['18 Rettungswagen im Einsatz','32 VoiceOn-Sessions 2025','72 Jugendliche in 3 SurfCamps','30+ Partner & Künstler*innen'];
-  if(next) tick.unshift('Nächster Termin: '+next.title+' · '+fmt(next.date));
+  if(next) tick.unshift('Nächster Termin: '+next.title+' · '+(next.month?'Januar '+d(next.date).getFullYear():fmt(next.date)));
+  tick.push('1 Rettungswagen = ca. 17.000 €');
   $('#ticker').innerHTML=tick.concat(tick).map(function(t){return '<span>'+t+'</span>'}).join('');
 
   /* Social Wall */
@@ -645,6 +717,15 @@ footer a:hover{color:var(--cyan-light)}
   renderWall('all');
   $$('#srcFilters .chip').forEach(function(c){c.onclick=function(){$$('#srcFilters .chip').forEach(function(x){x.classList.remove('active')});c.classList.add('active');renderWall(c.dataset.s)}});
 
+  /* VoiceOn-Formate */
+  $$('#fmtTabs button').forEach(function(b){b.onclick=function(){$$('#fmtTabs button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');$$('.fmt').forEach(function(f){f.classList.toggle('active',f.dataset.t===b.dataset.t)})}});
+
+  /* Videothek – echte Videos aus dem Kultur.Konvoi-OnePager, Zwei-Klick-Lösung */
+  var VIDS=[['5sE56dpnipE','Vorstellung','Das ist Kultur.Konvoi'],['IlShG3KxreQ','Stadion','VoiceOn beim SC Freiburg'],['jOvyN6hSym8','Stadion','VoiceOn bei Mainz 05'],['TbF0INF0SL8','Arena','VoiceOn im SAP Garden München'],
+    ['4K-u9HNIN9s','Konferenz','VoiceOn.plus auf einer Security-Konferenz'],['5GRzq_sS9Vw','Musik','Sportfreunde Stiller meet Alex'],['-7Gp4enLq4Y','Lichtkunst','Schlosslichtspiele Karlsruhe'],['zaG_D97raBE','Projektion','Violinistin aus Lviv am Siegestor München']];
+  $('#vgrid').innerHTML=VIDS.map(function(v){return '<button class="vid" data-id="'+v[0]+'" aria-label="Video abspielen: '+v[2]+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg" alt=""><span class="play">▶</span><span class="cap"><small>'+v[1]+'</small>'+v[2]+'</span></button>'}).join('');
+  $$('.vid').forEach(function(b){b.onclick=function(){if(b.querySelector('iframe'))return;b.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>')}});
+
   /* Partner-Logos */
   var logos=['reservix','team-wiesner','tap-media','klitschko-foundation','konrad-adenauer-stiftung','meistro','stadler-event','dfl'];
   var html=logos.map(function(l){return '<img loading="lazy" src="https://kulturkonvoi.com/wp-content/uploads/2020/08/partner_'+l+'.png" alt="'+l.replace(/-/g,' ')+'">'}).join('');
@@ -653,16 +734,18 @@ footer a:hover{color:var(--cyan-light)}
   /* Spendenformular */
   var st={freq:'once',amount:50,purpose:'general'};
   var PURPOSE={general:'Spende Kultur.Konvoi',konvoi:'Spende Konvoi Rettungswagen',camp:'Spende Mental Health-Camp',voiceon:'Spende VoiceOn'};
-  // Beispiel-Wirkungsbeträge – vor Go-live mit echten Kalkulationen ersetzen
-  var IMPACT={konvoi:[[25,'finanziert Verbandsmaterial für einen Rettungswagen'],[100,'deckt eine Tankfüllung für die Überführung'],[250,'trägt einen Satz Winterreifen für einen Rettungswagen']],
-    camp:[[25,'schenkt einem Jugendlichen einen Surfkurs-Tag'],[100,'ermöglicht eine Therapie-Einheit in der Gruppe'],[250,'deckt einen großen Teil eines Camp-Platzes']],
-    voiceon:[[25,'trägt die Technik einer Live-Schalte mit'],[100,'zahlt einer Künstlerin eine faire Gage-Teilsumme'],[250,'ermöglicht eine komplette Session-Gage']],
-    general:[[25,'hilft dort, wo es gerade am meisten brennt'],[100,'gibt uns Spielraum für schnelle, pragmatische Hilfe'],[250,'macht einen ganzen Moment möglich']]};
+  // Wirkung aus echten Kalkulationen (OnePager): Rettungswagen ~17.000 €, Camp-Patenschaft ~1.125 € (4.500 € = 4 Patenschaften)
+  var COST={konvoi:17000,camp:1125};
+  function impactText(a){
+    var m=st.freq==='monthly'?12:1, y=a*m, per=st.freq==='monthly'?' im Jahr':'';
+    if(st.purpose==='konvoi'){var pc=y/COST.konvoi*100;return 'sind <b>'+(pc<10?pc.toFixed(1).replace('.',','):Math.round(pc))+' %</b> eines Rettungswagens'+per+'. Ein Wagen bringt im Schnitt 4 Menschen pro Tag in Sicherheit.'}
+    if(st.purpose==='camp'){var n=y/COST.camp;return n>=1?'tragen <b>'+(Math.floor(n*10)/10).toString().replace('.',',')+' Patenschaft'+(n>=2?'en':'')+'</b>'+per+' – 6 Wochen Vorbereitung und 2 Wochen SurfCamp für eine*n Jugendliche*n.':'sind <b>'+Math.round(n*100)+' %</b> einer Camp-Patenschaft'+per+' (1.125 € für eine*n Jugendliche*n).'}
+    if(st.purpose==='voiceon')return 'helfen, ukrainische Künstler*innen für ihre Live-Sessions fair zu bezahlen.';
+    return 'gehen dorthin, wo es gerade am dringendsten ist – Fahrzeuge, Camps oder Stromgeneratoren für den Winter.';
+  }
   function hint(){
-    var list=IMPACT[st.purpose], txt=list[0][1];
-    list.forEach(function(r){if(st.amount>=r[0])txt=r[1]});
     var a=st.amount||0;
-    $('#impactHint').innerHTML=a?('<b>'+a+' €'+(st.freq==='monthly'?' im Monat':'')+'</b> '+txt+(st.freq==='monthly'?' – jeden Monat aufs Neue.':'.')+' <span class="proto">Beispiel</span>'):'Betrag wählen';
+    $('#impactHint').innerHTML=a?('<b>'+a.toLocaleString('de-DE')+' €'+(st.freq==='monthly'?' im Monat':'')+'</b> '+impactText(a)):'Betrag wählen';
     $('#bankPurpose').textContent=PURPOSE[st.purpose];
     if($('#bankbox').classList.contains('show')) qr();
   }
@@ -670,7 +753,7 @@ footer a:hover{color:var(--cyan-light)}
   $$('#amounts button').forEach(function(b){b.onclick=function(){$$('#amounts button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');st.amount=+b.dataset.a;$('#customAmount').value='';hint()}});
   $('#customAmount').oninput=function(e){var v=parseInt(e.target.value.replace(/\D/g,''),10)||0;$$('#amounts button').forEach(function(x){x.classList.remove('active')});st.amount=v;hint()};
   $('#purpose').onchange=function(e){st.purpose=e.target.value;hint()};
-  $$('[data-purpose]').forEach(function(a){a.addEventListener('click',function(){st.purpose=a.dataset.purpose;$('#purpose').value=st.purpose;hint()})});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-purpose]');if(a){st.purpose=a.dataset.purpose;$('#purpose').value=st.purpose;hint()}});
   $$('.pay button').forEach(function(b){b.onclick=function(){
     var m=b.dataset.pay;
     if(m==='bank'){$('#bankbox').classList.add('show');qr();return}
@@ -695,7 +778,7 @@ footer a:hover{color:var(--cyan-light)}
   var io=new IntersectionObserver(function(es){es.forEach(function(en){
     if(!en.isIntersecting)return; en.target.classList.add('in'); io.unobserve(en.target);
     $$('[data-count]',en.target).forEach(function(el){var to=+el.dataset.count,t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('de-DE')+(p===1&&el.dataset.suffix||'');if(p<1)requestAnimationFrame(f)})(t0)});
-    if(en.target.classList.contains('barometer')){var raised=16840,goal=25000;$('#baroBar').style.width=(raised/goal*100)+'%';$('#baroVal').textContent=raised.toLocaleString('de-DE')+' €'}
+    if(en.target.classList.contains('barometer')){var raised=11730,goal=17000;$('#baroBar').style.width=(raised/goal*100)+'%';$('#baroVal').textContent=raised.toLocaleString('de-DE')+' €'}
   })},{threshold:.2});
   $$('.reveal').forEach(function(el){io.observe(el)});
 })();
