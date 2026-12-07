@@ -232,9 +232,9 @@ Hier schließt sich der Kreis zum **KK-CRM-Prototyp** in diesem Repository:
 2. Wie soll mit *European Utopia e.V.* und *Nicht reden. Machen! e.V.* umgegangen werden (Mittelweitergabe oder Kooperationsvertrag)?
 3. Welches Spendentool soll es werden (Twingle, FundraisingBox oder Stripe)?
 4. Wer legt die LinkedIn-Unternehmensseite an und betreut sie?
+5. Sind die Zahlen aus dem OnePager (17.000 € pro Rettungswagen, 1.125 € pro Camp-Patenschaft) freigegeben für die Website? Gibt es schon ein festes Datum für den Konvoi im Januar 2027?
 6. **Freigaben für die Website:** Dürfen die Namen aus dem Künstler*innen-Netzwerk (Jan Delay, AnnenMayKantereit, Die Toten Hosen usw.) öffentlich genannt werden? Sollen die Konzept-PDFs aus Google Drive öffentlich verlinkt werden? Im Prototyp ist beides eingebaut und markiert.
 7. Pressestimmen: Die Seite „Pressestimmen“ in der Übersicht besteht aus Bildern, die ich nicht auslesen konnte. Bitte die Zitate als Text liefern, dann bekommen sie eine eigene Sektion.
-5. Sind die Zahlen aus dem OnePager (17.000 € pro Rettungswagen, 1.125 € pro Camp-Patenschaft) freigegeben für die Website? Gibt es schon ein festes Datum für den Konvoi im Januar 2027?
 
 ---
 
