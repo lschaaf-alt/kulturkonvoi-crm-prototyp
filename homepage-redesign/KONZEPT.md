@@ -39,7 +39,7 @@ Startseite heute: Video-Hero → „Wir machen was Schönes.“ → Newsletter �
 5. **Die Events-Seite ist eine händisch gepflegte HTML-Tabelle.** Der einzige „aktuelle“ Termin (Taubertal, 07.08.2026) ist vorbei. Die Seite wirkt dadurch eingeschlafen, obwohl ihr 2026 über 15 Auftritte hattet.
 6. **Widersprüchliche Zahlen:** Die Startseite nennt 25 VoiceOn-Sessions 2025, die VoiceOn-Seite 32. Die interne Übersicht klärt das auf: **32 VoiceOns von Januar 2025 bis März 2026** (13 in Stadien, 10 auf Festivals, 9 auf Kongressen). Die Website muss also den Zeitraum korrekt angeben. Neu im Prototyp:
    - **Reichweite nach Kanal:** 142.400 Menschen in Stadien, 100.000 auf Festivals, 5.000 auf Kongressen. Social Media: Borussia 200.000, Bochum 100.000, SAP Garden 30.000 usw.
-   - ⚠️ Die drei Live-Werte ergeben zusammen **247.400, nicht 350.000**. Vor dem Go-live klären, ob ein Kanal fehlt (z. B. Lichtkunst-Projektionen) oder ob die Gesamtzahl angepasst werden muss.
+   - Gesamtzahl live: **350.000** (bestätigt). Die Aufschlüsselung (zusammen 247.400) wird auf der Website als „davon u. a.“ gezeigt.
 7. **Kaum Bewegung:** Es gibt keine aktuellen Beiträge, keine Presse und keinen Hinweis darauf, was gerade passiert.
 
 ---
@@ -238,12 +238,13 @@ Hier schließt sich der Kreis zum **KK-CRM-Prototyp** in diesem Repository:
 | 5 | Zahlen aus dem OnePager (17.000 € / 1.125 €), Konvoi-Datum Januar 2027 | ✅ bleiben als **Platzhalter** drin (gelb markiert) |
 | 6 | Künstler*innen-Namen und Konzept-PDFs öffentlich | ✅ ja und ja |
 | 7 | Pressestimmen | ✅ aus der Canva-„Übersicht Kultur.Konvoi“ (Seite 12) übernommen: 8 Berichte (ARD/BR, egoFM, Börse am Sonntag, kicker, Bochum Journal, Media Sportservice, esb-online, Sportschau/SWR) als eigene Sektion „Darüber wird gesprochen.“ |
+| 8 | Impressum und Footer | ✅ wechseln zum **Kultur.Konvoi e.V.** (Impressum, Datenschutzerklärung und Footer anpassen; Adresse prüfen) |
+| 9 | Reichweite live | ✅ **350.000**, Aufschlüsselung als „davon u. a.“ |
 
 **Noch zu klären:**
 - Kontoverbindung des e.V.
 - Spendentool
-- Impressum und Footer: Bisher steht dort die Kultur.Konvoi gUG. Bleibt sie Betreiberin der Website, oder wechselt das zum e.V.?
-- Die Reichweite: 350.000 gesamt gegenüber 247.400 in der Aufschlüsselung
+- Vereinsadresse des e.V. für Footer und Impressum (im Prototyp vorerst Kaiserstraße 69, Frankfurt, markiert)
 
 ---
 
