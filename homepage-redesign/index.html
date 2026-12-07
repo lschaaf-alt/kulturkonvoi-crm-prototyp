@@ -224,6 +224,29 @@ select{width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--li
 #qr{width:140px;height:140px;background:#fff;border-radius:10px;display:grid;place-items:center;font-size:11px;color:var(--ink-soft);text-align:center;padding:6px}
 .fineprint{font-size:12.5px;color:var(--ink-soft);margin:16px 0 0}
 
+/* ── Reichweite ── */
+.reach{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px;background:rgba(255,255,255,.1);border-radius:0 0 var(--radius) var(--radius);overflow:hidden}
+.reach>div{background:var(--teal-800);padding:28px}
+.reach h4{margin:0 0 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan-light)}
+.rrow{display:grid;grid-template-columns:150px 1fr 80px;gap:12px;align-items:center;font-size:14px;margin-bottom:10px}
+.rbar{height:8px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden}
+.rbar i{display:block;height:100%;width:0;background:var(--cyan);border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.reveal.in .rbar i{width:var(--w)}
+.rrow b{text-align:right}
+.impact-grid{border-radius:var(--radius) var(--radius) 0 0}
+
+/* ── Wer wir sind ── */
+.who{background:#fff}
+.who-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.who blockquote{margin:0;font-size:clamp(30px,3.6vw,48px);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+.who blockquote em{font-style:normal;color:var(--cyan)}
+.who-facts{display:grid;gap:18px}
+.who-fact{background:var(--paper);border-radius:var(--radius);padding:22px 24px}
+.who-fact b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-800);margin-bottom:6px}
+.downloads{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.downloads a{font-size:14px;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.1)}
+.downloads a::before{content:"↓ ";color:var(--cyan-light)}
+
 /* ── Partner ── */
 .partners{background:#fff;padding:72px 0;overflow:hidden}
 .logos{display:flex;gap:64px;align-items:center;animation:marquee 40s linear infinite;width:max-content}
@@ -270,6 +293,8 @@ footer a:hover{color:var(--cyan-light)}
   .vgrid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
   .vid:first-child{grid-column:1/-1;grid-row:span 1;min-height:220px}
   .refs{grid-template-columns:1fr}
+  .reach,.who-grid{grid-template-columns:1fr}
+  .rrow{grid-template-columns:110px 1fr 64px;font-size:13px}
   .project{min-height:440px}
   .event{grid-template-columns:80px 1fr;gap:18px;padding:18px}
   .event-actions{grid-column:1/-1;justify-content:flex-start}
@@ -343,9 +368,25 @@ footer a:hover{color:var(--cyan-light)}
     <div class="impact-grid reveal">
       <div class="impact-cell"><b data-count="18">0</b><p>Rettungswagen und ein Evakuierungsbus in der Ukraine im Einsatz</p></div>
       <div class="impact-cell"><b data-count="15000" data-suffix="+">0</b><p>Menschen mit diesen Fahrzeugen transportiert</p></div>
-      <div class="impact-cell"><b data-count="32">0</b><p>VoiceOn-Live-Sessions 2025 – vor 350.000 Menschen live</p></div>
-      <div class="impact-cell"><b data-count="72">0</b><p>Jugendliche in 3 Mental Health-SurfCamps</p></div>
+      <div class="impact-cell"><b data-count="32">0</b><p>VoiceOns von Jan. 2025 bis März 2026 – 13 in Stadien, 10 auf Festivals, 9 auf Kongressen</p></div>
+      <div class="impact-cell"><b data-count="70" data-suffix="+">0</b><p>Jugendliche in 3 Mental Health-SurfCamps – aus über 1.000 Bewerbungen</p></div>
     </div>
+    <div class="reach reveal">
+      <div>
+        <h4>350.000 Menschen live erreicht</h4>
+        <div class="rrow"><span>Stadien & Arenen</span><span class="rbar"><i style="--w:100%"></i></span><b>142.400</b></div>
+        <div class="rrow"><span>Festivals</span><span class="rbar"><i style="--w:70%"></i></span><b>100.000</b></div>
+        <div class="rrow"><span>Kongresse</span><span class="rbar"><i style="--w:4%"></i></span><b>5.000</b></div>
+      </div>
+      <div>
+        <h4>2,5 Mio.+ Konten auf Social Media</h4>
+        <div class="rrow"><span>Borussia-Park</span><span class="rbar"><i style="--w:100%"></i></span><b>200.000</b></div>
+        <div class="rrow"><span>VfL Bochum</span><span class="rbar"><i style="--w:50%"></i></span><b>100.000</b></div>
+        <div class="rrow"><span>SAP Garden</span><span class="rbar"><i style="--w:15%"></i></span><b>30.000</b></div>
+        <div class="rrow"><span>Pinot & Rock / Noisehausen</span><span class="rbar"><i style="--w:12.5%"></i></span><b>25.000</b></div>
+      </div>
+    </div>
+    <p style="opacity:.6;font-size:13px;margin-top:12px">Stand: März 2026</p>
   </div>
 </section>
 
@@ -369,11 +410,11 @@ footer a:hover{color:var(--cyan-light)}
       </article>
       <article class="project reveal">
         <img src="https://kulturkonvoi.com/wp-content/uploads/2025/11/kulturkonvoi_home_hero03.webp" alt="Jugendliche beim Mental Health-SurfCamp am Strand" loading="lazy">
-        <div class="project-stat"><b>6</b>Coaches & Therapeut*innen</div>
+        <div class="project-stat"><b>1.000+</b>Bewerbungen für 70 Plätze</div>
         <div class="project-body">
           <span class="tag">Kinder & Jugend</span>
           <h3>Mental Health-Camps</h3>
-          <p>6 Wochen Online-Vorbereitung, 2 Wochen am Meer – gemeinsam mit der Klitschko Foundation. Ein echter Sommer mit therapeutischer Begleitung.</p>
+          <p>6 Wochen Online-Vorbereitung, 2 Wochen Surfen und psychologische Begleitung an der Küste Frankreichs und Portugals – mit der Klitschko Foundation.</p>
           <div class="project-links"><a href="#">Mehr erfahren →</a><a class="donate-link" href="#spenden" data-purpose="camp">♥ Patenschaft übernehmen</a></div>
         </div>
       </article>
@@ -469,6 +510,11 @@ footer a:hover{color:var(--cyan-light)}
         <a class="btn btn-light" href="#">VoiceOn anfragen</a>
         <a class="btn btn-ghost" href="#videos">Videos ansehen</a>
       </div>
+      <div class="downloads">
+        <a href="https://drive.google.com/file/d/1WLP1k8Lg-FBcA5SZGv0JkaZdD9H67Xkq/view" target="_blank" rel="noopener">Konzept VoiceOn</a>
+        <a href="https://drive.google.com/file/d/1R7TF7z8Z66T3PdqeKXtGND6SptOPfAgq/view" target="_blank" rel="noopener">Konzept VoiceOn.plus</a>
+        <a href="https://drive.google.com/file/d/1_zKiXtBDWR79iDzHN1UQHcy2LZmhGcph/view" target="_blank" rel="noopener">Kultur.Konvoi (EN)</a>
+      </div>
       <p class="tech">Technik? Bringen wir mit: die portable Kultur.Konvoi-Anschlussbox (HDMI, SDI, XLR) plus Publikumskamera und -mikro. Ihr braucht Leinwand oder LED-Wand, PA und 20 Mbit/s Internet.<br>Sport: Carmen Höfflin · Festivals, Konferenzen & Unternehmen: Isabel Brugger</p>
     </div>
   </div>
@@ -503,6 +549,7 @@ footer a:hover{color:var(--cyan-light)}
         <li><span>PayPal, Karte, Apple Pay, SEPA-Lastschrift oder Überweisung</span></li>
         <li><span>Monatlich als <b>Konvoi-Crew</b> – jederzeit kündbar</span></li>
         <li><span>Unternehmen: ganzen Rettungswagen (17.000 €) oder Camp-Patenschaften (1.125 € pro Jugendlichem) übernehmen</span></li>
+        <li><span>Unser Kernteam arbeitet ehrenamtlich und selbstfinanziert</span></li>
         <li><span>Jährlicher Wirkungsbericht: wohin jeder Euro geflossen ist</span></li>
       </ul>
       <div class="barometer reveal">
@@ -559,6 +606,23 @@ footer a:hover{color:var(--cyan-light)}
   <div class="logos" id="logos"></div>
 </section>
 
+<!-- ═══ WER WIR SIND ═══ -->
+<section class="who section" id="ueber-uns">
+  <div class="wrap who-grid">
+    <div>
+      <span class="eyebrow">Unser Warum</span>
+      <blockquote style="margin-top:18px">God gave Rock'n'Roll to us — <em>we give it back.</em></blockquote>
+      <p class="lead" style="margin-top:22px">Wir schaffen Momente, die uns erinnern, wer wir sind: menschlich, verbunden, lebendig. Mit klarem Blick auf die Realität, mit Leichtigkeit und Positivität – nicht, um zu verharmlosen, sondern um zu wirken. Wenn aus Ich ein Wir wird, entsteht Veränderung.</p>
+      <a class="btn btn-dark" href="#" style="margin-top:8px">Mehr über uns</a>
+    </div>
+    <div class="who-facts">
+      <div class="who-fact"><b>Das Team</b>Ein Kernteam aus drei Menschen, ehrenamtlich und selbstfinanziert – gemeinsam mit unseren Musiker*innen in der Ukraine. Gegründet von Rüdiger Linhof (Sportfreunde Stiller), mitgegründet von Carmen Höfflin.</div>
+      <div class="who-fact"><b>Unser Künstler*innen-Netzwerk <span class="proto">Freigabe klären</span></b>Jan Delay · Soffie · AnnenMayKantereit · Die Toten Hosen · Michael Mittermeier · Marco Pogo · Sportfreunde Stiller · …</div>
+      <div class="who-fact"><b>Woher wir kommen</b>2024 haben wir mit Spenden und der Unterstützung prominenter Künstler*innen 18 Rettungswagen und einen Evakuierungsbus in die Ukraine gebracht. Die meisten sind bis heute im Einsatz.</div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ MITMACHEN / NEWSLETTER ═══ -->
 <section class="section" id="mitmachen">
   <div class="wrap">
@@ -600,7 +664,7 @@ footer a:hover{color:var(--cyan-light)}
     </div>
     <div><h4>Projekte</h4><a href="#voiceon">VoiceOn</a><a href="#projekte">Mental Health-Camps</a><a href="#projekte">Konvois</a><a href="#events">Events</a></div>
     <div><h4>Mitmachen</h4><a href="#spenden">Spenden</a><a href="#mitmachen">Ehrenamt</a><a href="#mitmachen">Sponsoring</a><a href="#">Presse</a></div>
-    <div><h4>Info</h4><a href="#">Über uns</a><a href="#">FAQ</a><a href="#">Transparenz</a><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+    <div><h4>Info</h4><a href="#ueber-uns">Über uns</a><a href="#">FAQ</a><a href="#">Transparenz</a><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
   </div>
 </footer>
 
@@ -699,7 +763,7 @@ footer a:hover{color:var(--cyan-light)}
   } else nc.style.display='none';
 
   /* Ticker */
-  var tick=['18 Rettungswagen im Einsatz','32 VoiceOn-Sessions 2025','72 Jugendliche in 3 SurfCamps','30+ Partner & Künstler*innen'];
+  var tick=['18 Rettungswagen im Einsatz','32 VoiceOns seit Januar 2025','350.000 Menschen live erreicht','70+ Jugendliche in 3 SurfCamps','1.000+ Bewerbungen für die Camps'];
   if(next) tick.unshift('Nächster Termin: '+next.title+' · '+(next.month?'Januar '+d(next.date).getFullYear():fmt(next.date)));
   tick.push('1 Rettungswagen = ca. 17.000 €');
   $('#ticker').innerHTML=tick.concat(tick).map(function(t){return '<span>'+t+'</span>'}).join('');
@@ -739,7 +803,7 @@ footer a:hover{color:var(--cyan-light)}
   function impactText(a){
     var m=st.freq==='monthly'?12:1, y=a*m, per=st.freq==='monthly'?' im Jahr':'';
     if(st.purpose==='konvoi'){var pc=y/COST.konvoi*100;return 'sind <b>'+(pc<10?pc.toFixed(1).replace('.',','):Math.round(pc))+' %</b> eines Rettungswagens'+per+'. Ein Wagen bringt im Schnitt 4 Menschen pro Tag in Sicherheit.'}
-    if(st.purpose==='camp'){var n=y/COST.camp;return n>=1?'tragen <b>'+(Math.floor(n*10)/10).toString().replace('.',',')+' Patenschaft'+(n>=2?'en':'')+'</b>'+per+' – 6 Wochen Vorbereitung und 2 Wochen SurfCamp für eine*n Jugendliche*n.':'sind <b>'+Math.round(n*100)+' %</b> einer Camp-Patenschaft'+per+' (1.125 € für eine*n Jugendliche*n).'}
+    if(st.purpose==='camp'){var n=y/COST.camp;return (n>=1?'tragen <b>'+(Math.floor(n*10)/10).toString().replace('.',',')+' Patenschaft'+(n>=2?'en':'')+'</b>'+per+' – 6 Wochen Vorbereitung und 2 Wochen SurfCamp für eine*n Jugendliche*n.':'sind <b>'+Math.round(n*100)+' %</b> einer Camp-Patenschaft'+per+' (1.125 € für eine*n Jugendliche*n).')+' Über 1.000 Jugendliche haben sich beworben.'}
     if(st.purpose==='voiceon')return 'helfen, ukrainische Künstler*innen für ihre Live-Sessions fair zu bezahlen.';
     return 'gehen dorthin, wo es gerade am dringendsten ist – Fahrzeuge, Camps oder Stromgeneratoren für den Winter.';
   }

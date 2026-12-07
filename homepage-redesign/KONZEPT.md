@@ -1,7 +1,7 @@
 # Kultur.Konvoi – Homepage-Relaunch
 
 **Konzept für Struktur, automatisierte Inhalte (Social Feed und Events) und die Spendenstrategie**
-Stand: 07.12.2026 · Quellen: kulturkonvoi.com, Presse, Instagram und der interne Canva-OnePager „OnePager_KulturKonvoi_Master“ (51 Seiten) · Prototyp: [`index.html`](./index.html). Die Datei lässt sich direkt im Browser öffnen.
+Stand: 07.12.2026 · Quellen: kulturkonvoi.com, Presse, Instagram sowie die internen Canva-Dokumente „OnePager_KulturKonvoi_Master“ (51 Seiten) und „Übersicht Kultur.Konvoi“ (15 Seiten) · Prototyp: [`index.html`](./index.html). Die Datei lässt sich direkt im Browser öffnen.
 
 ---
 
@@ -37,7 +37,9 @@ Startseite heute: Video-Hero → „Wir machen was Schönes.“ → Newsletter �
 3. **Der Newsletter-Block ist leer.** Es gibt eine Überschrift „Bleib verbunden.“, aber kein Formular.
 4. **Keine Links zu Social Media.** Instagram und LinkedIn sind nirgends verlinkt, obwohl die FAQ dazu auffordert, den Kanälen zu folgen.
 5. **Die Events-Seite ist eine händisch gepflegte HTML-Tabelle.** Der einzige „aktuelle“ Termin (Taubertal, 07.08.2026) ist vorbei. Die Seite wirkt dadurch eingeschlafen, obwohl ihr 2026 über 15 Auftritte hattet.
-6. **Widersprüchliche Zahlen:** Die Startseite nennt 25 VoiceOn-Sessions 2025, die VoiceOn-Seite 32.
+6. **Widersprüchliche Zahlen:** Die Startseite nennt 25 VoiceOn-Sessions 2025, die VoiceOn-Seite 32. Die interne Übersicht klärt das auf: **32 VoiceOns von Januar 2025 bis März 2026** (13 in Stadien, 10 auf Festivals, 9 auf Kongressen). Die Website muss also den Zeitraum korrekt angeben. Neu im Prototyp:
+   - **Reichweite nach Kanal:** 142.400 Menschen in Stadien, 100.000 auf Festivals, 5.000 auf Kongressen. Social Media: Borussia 200.000, Bochum 100.000, SAP Garden 30.000 usw.
+   - ⚠️ Die drei Live-Werte ergeben zusammen **247.400, nicht 350.000**. Vor dem Go-live klären, ob ein Kanal fehlt (z. B. Lichtkunst-Projektionen) oder ob die Gesamtzahl angepasst werden muss.
 7. **Kaum Bewegung:** Es gibt keine aktuellen Beiträge, keine Presse und keinen Hinweis darauf, was gerade passiert.
 
 ---
@@ -51,7 +53,7 @@ Jede Sektion hat eine Aufgabe. Die Reihenfolge folgt dem Weg *Emotion → Beweis
 | 1 | **Header** (sticky) mit rotem **„♥ Spenden“-Button** | Spenden ist immer einen Klick entfernt | statisch |
 | 2 | **Hero**: Trailer-Video + „Wir machen was Schönes.“ + **Karte „Nächster Termin“ mit Countdown** | Emotion und sofort sichtbare Aktivität | Event-Feed |
 | 3 | **Laufband** (Cyan): nächster Termin + Kennzahlen | Bewegung, Aktualität | Event-Feed |
-| 4 | **Wirkung**: 4 animierte Zahlen | Glaubwürdigkeit | CMS-Felder (eine Quelle!) |
+| 4 | **Wirkung**: 4 animierte Zahlen + Reichweite nach Kanal (Live und Social) mit Stand-Datum | Glaubwürdigkeit, Argument für Sponsoren | CMS-Felder (eine Quelle!) |
 | 5 | **Projekte**: 3 große Bildkarten, jede mit eigenem **Spenden-Link**, der den Zweck vorauswählt | Orientierung, Spenden mit Zweck | CMS |
 | 6 | **Events**: kommende Termine (Filter Stadion/Festival/Konferenz/Camp, „+ Kalender“ als .ics, Tickets) + **automatischer Rückblick** | Aktualität, Besuch vor Ort | Event-Feed |
 | 7 | **„Was gerade passiert.“**: Social Wall aus LinkedIn, Instagram und Presse, filterbar | Bewegung auf der Seite, soziale Bestätigung | Social-Feed |
@@ -59,6 +61,7 @@ Jede Sektion hat eine Aufgabe. Die Reihenfolge folgt dem Weg *Emotion → Beweis
 | 8b | **Videothek „Sieh selbst.“**: echte YouTube-Videos aus dem OnePager (SC Freiburg, Mainz 05, SAP Garden, Security-Konferenz …), laden erst beim Klick | Emotion, Beweis | CMS (Video-IDs) |
 | 9 | **Spenden**: Formular mit Beträgen, einmalig/monatlich, Zweck, PayPal/Karte/GiroCode, Spendenbarometer | Umsatz | Spendentool |
 | 10 | **Partner**: Logo-Laufband | Vertrauen | CMS |
+| 10b | **„Unser Warum“**: „God gave Rock'n'Roll to us – we give it back“, Kernteam (3 Personen, ehrenamtlich und selbstfinanziert), Künstler*innen-Netzwerk, Herkunft 2024 | Persönlichkeit, Vertrauen | CMS |
 | 11 | **Mitmachen / Partner werden / Newsletter** (mit Interessen-Auswahl) | Community aufbauen | Newsletter-Tool → CRM |
 | 12 | **Footer** mit Social-Icons und Transparenz-Link | | statisch |
 
@@ -177,12 +180,13 @@ Auf der Website:
 - **Vorauswahl 50 €** (Ankereffekt), dazu 25 / 100 / 250 € und ein freier Betrag.
 - **Wirkungs-Hinweise am Betrag**, berechnet aus echten Zahlen aus dem OnePager:
   - Rettungswagen: **~17.000 €** (15.000–20.000 €). Der erste Wagen war 14 Monate bei Bachmut im Einsatz und hat **über 1.400 Menschen** gerettet, im Schnitt **4 pro Tag**. Ein Hinweis lautet etwa „250 € sind 1,5 % eines Rettungswagens“.
+  - **Über 1.000 Bewerbungen auf rund 70 Plätze** in drei Camps (Juni 2025, September 2025, Mai 2026; Frankreich und Portugal). Die Lücke zwischen Bedarf und Plätzen ist ein starker Spendenaufruf: „Jede Patenschaft holt eine*n mehr ans Meer.“
   - Camp-Patenschaft: **~1.125 €** pro Jugendlichem (4.500 € = 4 Patenschaften), ein ganzes SurfCamp kostet ~30.000 €. Programm: 6 Wochen Online-Vorbereitung mit der Klitschko Foundation (Flourish-Projekt) und 2 Wochen SurfCamp.
   - Überschüsse gehen laut OnePager in **Stromgeneratoren für den Winter**. Das ist ein guter Text für „wo am dringendsten gebraucht“.
 - **Monatlich als Option direkt oben**, nicht versteckt. Dauerspenden sind planbar und viel mehr wert.
 - **Projektkarten führen direkt zum Formular**, der Zweck ist schon gewählt.
 - **Spendenbarometer** für ein konkretes Ziel, nämlich den **Konvoi im Januar 2027** bzw. „Rettungswagen Nr. 19 – 17.000 €“: Konkrete Ziele werden deutlich besser angenommen als allgemeine Bitten. Hinweis „Mitfahren möglich“ auf der Konvoi-Seite.
-- **Vertrauen:** gemeinnützig, Spendenbescheinigung, jährlicher Wirkungsbericht und eine Seite **„Transparenz“** (Mittelverwendung, Freistellungsbescheid, Ansprechpartner). Eine Initiative wie die *Initiative Transparente Zivilgesellschaft* bietet sich dafür an.
+- **Vertrauen:** **Kernteam ehrenamtlich und selbstfinanziert** (aus der internen Übersicht). Das ist eines der stärksten Spendenargumente überhaupt, sofern es öffentlich genannt werden darf. Dazu gemeinnützig, Spendenbescheinigung, jährlicher Wirkungsbericht und eine Seite **„Transparenz“** (Mittelverwendung, Freistellungsbescheid, Ansprechpartner). Eine Initiative wie die *Initiative Transparente Zivilgesellschaft* bietet sich dafür an.
 - **Bis 300 €** genügt für das Finanzamt der Kontoauszug oder PayPal-Beleg (vereinfachter Zuwendungsnachweis). Darüber wird die Zuwendungsbestätigung automatisch verschickt.
 
 ### 4.6 Nach der Spende: Bindung über das KK-CRM
@@ -228,6 +232,8 @@ Hier schließt sich der Kreis zum **KK-CRM-Prototyp** in diesem Repository:
 2. Wie soll mit *European Utopia e.V.* und *Nicht reden. Machen! e.V.* umgegangen werden (Mittelweitergabe oder Kooperationsvertrag)?
 3. Welches Spendentool soll es werden (Twingle, FundraisingBox oder Stripe)?
 4. Wer legt die LinkedIn-Unternehmensseite an und betreut sie?
+6. **Freigaben für die Website:** Dürfen die Namen aus dem Künstler*innen-Netzwerk (Jan Delay, AnnenMayKantereit, Die Toten Hosen usw.) öffentlich genannt werden? Sollen die Konzept-PDFs aus Google Drive öffentlich verlinkt werden? Im Prototyp ist beides eingebaut und markiert.
+7. Pressestimmen: Die Seite „Pressestimmen“ in der Übersicht besteht aus Bildern, die ich nicht auslesen konnte. Bitte die Zitate als Text liefern, dann bekommen sie eine eigene Sektion.
 5. Sind die Zahlen aus dem OnePager (17.000 € pro Rettungswagen, 1.125 € pro Camp-Patenschaft) freigegeben für die Website? Gibt es schon ein festes Datum für den Konvoi im Januar 2027?
 
 ---
@@ -248,4 +254,5 @@ Hier schließt sich der Kreis zum **KK-CRM-Prototyp** in diesem Repository:
 - [The European – Kultur.Konvoi: mehr als ein Hilfsprojekt](https://www.theeuropean.de/politik/ukraine-kulturkonvoi-mehr-ein-als-hilfsprojekt)
 - [Bamberg:UA – Kultur.Konvoi (2024)](https://bamberg-ua.de/2024/10/07/kultur-konvoi-2-2/)
 - Canva-OnePager „OnePager_KulturKonvoi_Master“ (intern, 51 Seiten)
+- Canva „Übersicht Kultur.Konvoi“ (intern, 15 Seiten, Stand März 2026)
 - [Eventbrite – Kultur.Konvoi Connect Sommerfest](https://www.eventbrite.de/e/kulturkonvoi-connect-sommerfest-bei-pripares-tickets-1991977692902)
