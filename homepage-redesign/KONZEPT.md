@@ -60,6 +60,7 @@ Jede Sektion hat eine Aufgabe. Die Reihenfolge folgt dem Weg *Emotion → Beweis
 | 8 | **VoiceOn buchen** (B2B): Formate als Tabs (Stadion ~8 Min., Festival, Konferenz/VoiceOn.plus 18–20 Min., Weihnachtsfeier), Technik in einem Satz, Referenzen | Anfragen von Vereinen, Festivals, Unternehmen | CMS |
 | 8b | **Videothek „Sieh selbst.“**: echte YouTube-Videos aus dem OnePager (SC Freiburg, Mainz 05, SAP Garden, Security-Konferenz …), laden erst beim Klick | Emotion, Beweis | CMS (Video-IDs) |
 | 9 | **Spenden**: Formular mit Beträgen, einmalig/monatlich, Zweck, PayPal/Karte/GiroCode, Spendenbarometer | Umsatz | Spendentool |
+| 9b | **Presse „Darüber wird gesprochen.“**: 8 Berichte als Karten (Medium, Titel, Link) | Glaubwürdigkeit | CMS (Artikel-URL eintragen) |
 | 10 | **Partner**: Logo-Laufband | Vertrauen | CMS |
 | 10b | **„Unser Warum“**: „God gave Rock'n'Roll to us – we give it back“, Kernteam (3 Personen, ehrenamtlich und selbstfinanziert), Künstler*innen-Netzwerk, Herkunft 2024 | Persönlichkeit, Vertrauen | CMS |
 | 11 | **Mitmachen / Partner werden / Newsletter** (mit Interessen-Auswahl) | Community aufbauen | Newsletter-Tool → CRM |
@@ -90,11 +91,11 @@ Der Prototyp nutzt genau dieses Datenformat (die Daten sind in `index.html` eing
 
 ### 3.2 LinkedIn
 
-Die Recherche hat ergeben: **Es gibt keine offizielle LinkedIn-Unternehmensseite von Kultur.Konvoi.** Die Beiträge laufen über Profile von Personen (Rüdiger Linhof, Team, Partner). Das ist wichtig, weil **LinkedIn Beiträge von Personenprofilen technisch nicht automatisch für Websites freigibt**.
+Die Unternehmensseite gibt es: **[linkedin.com/company/kultur-konvoi](https://www.linkedin.com/company/kultur-konvoi)**. Sie ist im Prototyp verlinkt („LinkedIn folgen“, Footer, LinkedIn-Karten der Social Wall). Viele Beiträge laufen aber über Profile von Personen (Rüdiger Linhof, Team, Partner), und **LinkedIn gibt Beiträge von Personenprofilen technisch nicht automatisch für Websites frei**.
 
-Empfehlung in zwei Stufen:
+Empfehlung:
 
-1. **Sofort: Unternehmensseite „Kultur.Konvoi“ auf LinkedIn anlegen.** Team-Beiträge dort reposten oder direkt dort veröffentlichen. Unternehmensseiten lassen sich automatisch abrufen.
+1. **Die Unternehmensseite ist die Quelle für die Website.** Team-Beiträge dort reposten oder direkt dort veröffentlichen. Nur Beiträge der Unternehmensseite lassen sich automatisch abrufen.
 2. **Abrufen über einen Social-Aggregator**, der LinkedIn-Unternehmensseiten und Instagram unterstützt und einen JSON- oder API-Export bietet, z. B. **Walls.io** (Österreich, DSGVO-orientiert), **Curator.io** oder **Juicer**. Der Aggregator wird regelmäßig abgefragt, das Ergebnis landet in `/kk/v1/feed`.
    - Alternative ohne Abo: **n8n / Make**-Workflow mit der LinkedIn Community Management API. Das braucht eine LinkedIn-App mit Freigabe, ist also aufwendiger.
 3. **Persönliche Posts kuratieren:** Ein Feld „Beitrags-URL“ im WordPress-Backend bzw. im KK-CRM. Wer im Team einen guten Post sieht (Rüdiger, Partner, Presse), trägt nur die URL ein. Vorschaubild und Text werden automatisch aus den Open-Graph-Daten gezogen. Das gilt auch für **Presseartikel** (FCN, SC Freiburg, The European usw.).
@@ -139,9 +140,9 @@ Was die neue Lösung automatisch erledigt:
 **Problem:** Vier Empfänger mit vier IBANs verwirren Spender und Spenderinnen, erschweren die Buchhaltung und machen Spenden-Tracking unmöglich.
 
 **Lösung:**
-1. **Einen Spendenempfänger festlegen**, sinnvollerweise die **Kultur.Konvoi gUG**, sofern ihr Freistellungsbescheid alle Projektzwecke abdeckt (z. B. Kunst und Kultur, Völkerverständigung, Jugendhilfe, Hilfe für Kriegsopfer bzw. Katastrophenhilfe). → **Mit Steuerberatung abklären.**
+1. **Entschieden: Alle Spenden gehen an den Kultur.Konvoi e.V.** Das Konto steht noch nicht fest. Im Prototyp ist die IBAN deshalb ein Platzhalter, und der GiroCode wird erzeugt, sobald IBAN und BIC eingetragen sind (eine Stelle im Code: `BANK`). Mit der Steuerberatung prüfen, ob die Satzungszwecke des e.V. alle Projekte abdecken (z. B. Kunst und Kultur, Völkerverständigung, Jugendhilfe, Hilfe für Kriegsopfer).
 2. **Projekte werden über den Spendenzweck unterschieden, nicht über das Konto:** „Konvoi Rettungswagen“, „Mental Health-Camp“, „VoiceOn“, „wo am nötigsten“.
-3. Wenn ein Partnerverein ein Projekt operativ trägt (z. B. *Nicht reden. Machen! e.V.* für Fahrzeuge): **intern weiterleiten** (Mittelweitergabe an steuerbegünstigte Körperschaften nach § 58 Nr. 1 AO), aber **nicht als zweite IBAN öffentlich zeigen**. Bestehende Konten laufen aus und verschwinden von der Website.
+3. Die Partnervereine (*European Utopia e.V.*, *Nicht reden. Machen! e.V.*) bleiben **vorerst außen vor**. Auf der neuen Website erscheint nur noch das Konto des Kultur.Konvoi e.V.; die alten IBANs werden entfernt, sobald das neue Konto steht.
 
 ### 4.2 Zahlungswege
 
@@ -153,7 +154,7 @@ Was die neue Lösung automatisch erledigt:
 | **betterplace.org** (optional) | Reichweite, Vertrauen, Aktionen für Spenden-Challenges. | Als **zusätzlicher** Kanal für Kampagnen, nicht als Hauptformular. |
 
 **Empfehlung:**
-- **Phase 1 (sofort, ~1 Tag):** ein Konto, PayPal-Button, GiroCode, eine Spendenseite `/spenden`, alle alten IBANs entfernen.
+- **Phase 1 (sofort, ~1 Tag, sobald das e.V.-Konto steht):** ein Konto, PayPal-Button, GiroCode, eine Spendenseite `/spenden`, alle alten IBANs entfernen.
 - **Phase 2 (4–6 Wochen):** Spendentool (Twingle oder FundraisingBox) als eingebettetes Formular für alle Zahlungswege, **Dauerspende „Konvoi-Crew“** und automatische Zuwendungsbestätigungen.
 
 ### 4.3 VoiceOn-Events in Spenden umwandeln
@@ -226,15 +227,23 @@ Hier schließt sich der Kreis zum **KK-CRM-Prototyp** in diesem Repository:
 | 2 – Bewegung | 2 Wochen | LinkedIn-Unternehmensseite, Aggregator, Feed-Endpunkt, Social Wall |
 | 3 – Fundraising | 4–6 Wochen | Spendentool mit Dauerspende, Event-QR-Kampagnen, CRM-Anbindung, Transparenzseite |
 
-### Offene Entscheidungen
+### Entscheidungen (Stand 07.12.2026)
 
-1. Welcher Rechtsträger empfängt künftig alle Spenden (gUG oder e.V.)? Deckt der Freistellungsbescheid alle Zwecke ab?
-2. Wie soll mit *European Utopia e.V.* und *Nicht reden. Machen! e.V.* umgegangen werden (Mittelweitergabe oder Kooperationsvertrag)?
-3. Welches Spendentool soll es werden (Twingle, FundraisingBox oder Stripe)?
-4. Wer legt die LinkedIn-Unternehmensseite an und betreut sie?
-5. Sind die Zahlen aus dem OnePager (17.000 € pro Rettungswagen, 1.125 € pro Camp-Patenschaft) freigegeben für die Website? Gibt es schon ein festes Datum für den Konvoi im Januar 2027?
-6. **Freigaben für die Website:** Dürfen die Namen aus dem Künstler*innen-Netzwerk (Jan Delay, AnnenMayKantereit, Die Toten Hosen usw.) öffentlich genannt werden? Sollen die Konzept-PDFs aus Google Drive öffentlich verlinkt werden? Im Prototyp ist beides eingebaut und markiert.
-7. Pressestimmen: Die Seite „Pressestimmen“ in der Übersicht besteht aus Bildern, die ich nicht auslesen konnte. Bitte die Zitate als Text liefern, dann bekommen sie eine eigene Sektion.
+| # | Frage | Stand |
+|---|---|---|
+| 1 | Spendenempfänger | ✅ **Kultur.Konvoi e.V.** allein · ⏳ Konto noch offen (im Prototyp Platzhalter) |
+| 2 | Partnervereine (European Utopia, Nicht reden. Machen!) | ✅ vorerst außen vor |
+| 3 | Spendentool (Twingle, FundraisingBox oder Stripe) | ⏳ offen |
+| 4 | LinkedIn | ✅ Unternehmensseite vorhanden: linkedin.com/company/kultur-konvoi, im Prototyp verlinkt |
+| 5 | Zahlen aus dem OnePager (17.000 € / 1.125 €), Konvoi-Datum Januar 2027 | ✅ bleiben als **Platzhalter** drin (gelb markiert) |
+| 6 | Künstler*innen-Namen und Konzept-PDFs öffentlich | ✅ ja und ja |
+| 7 | Pressestimmen | ✅ aus der Canva-„Übersicht Kultur.Konvoi“ (Seite 12) übernommen: 8 Berichte (ARD/BR, egoFM, Börse am Sonntag, kicker, Bochum Journal, Media Sportservice, esb-online, Sportschau/SWR) als eigene Sektion „Darüber wird gesprochen.“ |
+
+**Noch zu klären:**
+- Kontoverbindung des e.V.
+- Spendentool
+- Impressum und Footer: Bisher steht dort die Kultur.Konvoi gUG. Bleibt sie Betreiberin der Website, oder wechselt das zum e.V.?
+- Die Reichweite: 350.000 gesamt gegenüber 247.400 in der Aufschlüsselung
 
 ---
 
@@ -242,7 +251,7 @@ Hier schließt sich der Kreis zum **KK-CRM-Prototyp** in diesem Repository:
 
 - Bilder, Logo, Video und Partnerlogos werden **direkt von kulturkonvoi.com** geladen.
 - Echte Daten: Kennzahlen, Projekttexte, alle Termine 2026 im Rückblick, Konvoi Januar 2027, VoiceOn-Formate, Technik, Referenzen, Videos, Kosten pro Rettungswagen und Camp-Patenschaft (aus dem OnePager), Ansprechpartnerinnen, Partner.
-- **Gelb markiert = Platzhalter:** weitere kommende Termine 2027, Stand des Spendenbarometers, PayPal-Button-ID, Ziel-Konto. Die Social-Karten verlinken auf echte Instagram-Posts und Presseartikel, ihre Texte sind aber formuliert und werden im Livebetrieb vom Feed ersetzt.
+- **Gelb markiert = Platzhalter:** Konvoi-Datum Januar 2027, weitere Termine 2027, Kosten pro Rettungswagen und Camp-Patenschaft samt Wirkungshinweisen, Spendenbarometer, PayPal-Button-ID, IBAN des e.V. Die Social-Karten verlinken auf echte Instagram-Posts und Presseartikel, ihre Texte sind aber formuliert und werden im Livebetrieb vom Feed ersetzt.
 - Der GiroCode-QR wird im Browser aus Betrag und Zweck erzeugt (lädt eine kleine QR-Bibliothek von jsDelivr).
 
 ### Quellen der Recherche

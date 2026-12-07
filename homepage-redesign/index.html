@@ -247,6 +247,15 @@ select{width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--li
 .downloads a{font-size:14px;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.1)}
 .downloads a::before{content:"↓ ";color:var(--cyan-light)}
 
+/* ── Presse ── */
+.press{background:var(--paper)}
+.press-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.press-card{display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:#fff;border-radius:var(--radius);padding:22px;text-decoration:none;min-height:190px;transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 1px 0 var(--line)}
+.press-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,44,49,.1)}
+.press-card small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.press-card h3{font-size:18px;line-height:1.25;margin-top:8px;overflow-wrap:break-word;hyphens:auto}
+.press-card span{font-size:13px;font-weight:800;color:var(--teal-800)}
+
 /* ── Partner ── */
 .partners{background:#fff;padding:72px 0;overflow:hidden}
 .logos{display:flex;gap:64px;align-items:center;animation:marquee 40s linear infinite;width:max-content}
@@ -293,6 +302,8 @@ footer a:hover{color:var(--cyan-light)}
   .vgrid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
   .vid:first-child{grid-column:1/-1;grid-row:span 1;min-height:220px}
   .refs{grid-template-columns:1fr}
+  .press-grid{grid-template-columns:minmax(0,1fr)}
+  .press-card{min-height:0}
   .reach,.who-grid{grid-template-columns:1fr}
   .rrow{grid-template-columns:110px 1fr 64px;font-size:13px}
   .project{min-height:440px}
@@ -470,7 +481,7 @@ footer a:hover{color:var(--cyan-light)}
     <div class="wall" id="wall"></div>
     <div class="follow" style="margin-top:24px">
       <a class="btn btn-dark" href="https://www.instagram.com/kultur.konvoi/" target="_blank" rel="noopener">Instagram folgen</a>
-      <a class="btn btn-outline" href="#" onclick="toast('LinkedIn-Unternehmensseite: URL eintragen, sobald die Seite angelegt ist.');return false">LinkedIn folgen</a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/company/kultur-konvoi" target="_blank" rel="noopener">LinkedIn folgen</a>
     </div>
   </div>
 </section>
@@ -504,7 +515,7 @@ footer a:hover{color:var(--cyan-light)}
       </div>
       <div class="fmt" data-t="xmas">
         <p><b>VoiceOn Christmas</b>: Alex Mazitov live aus Kharkiv auf eurer Weihnachtsfeier. Zwei, drei Songs, ein Gespräch über Weihnachten in der Ukraine – und „Carol of the Bells“, dessen Melodie aus Kyjiw stammt. Jeder Euro fließt in unsere Projekte.</p>
-        <div class="meta"><span>4.500 € = 4 Camp-Patenschaften</span><span>8.500 € = ½ Rettungswagen</span><span>15.000 € = ½ SurfCamp</span></div>
+        <div class="meta"><span class="proto">Platzhalter</span><span>4.500 € = 4 Camp-Patenschaften</span><span>8.500 € = ½ Rettungswagen</span><span>15.000 € = ½ SurfCamp</span></div>
       </div>
       <div class="hero-ctas" style="margin-top:22px">
         <a class="btn btn-light" href="#">VoiceOn anfragen</a>
@@ -545,7 +556,7 @@ footer a:hover{color:var(--cyan-light)}
       <h2 style="margin-top:16px">Mach den nächsten Moment möglich.</h2>
       <p class="lead" style="margin-top:20px">Ein Konto. Ein Klick. Deine Spende geht genau in das Projekt, das du auswählst – oder dorthin, wo sie gerade am dringendsten gebraucht wird.</p>
       <ul class="trust">
-        <li><span>Gemeinnützig – Spendenbescheinigung automatisch per E-Mail</span></li>
+        <li><span>Kultur.Konvoi e.V. – gemeinnützig, Spendenbescheinigung automatisch per E-Mail</span></li>
         <li><span>PayPal, Karte, Apple Pay, SEPA-Lastschrift oder Überweisung</span></li>
         <li><span>Monatlich als <b>Konvoi-Crew</b> – jederzeit kündbar</span></li>
         <li><span>Unternehmen: ganzen Rettungswagen (17.000 €) oder Camp-Patenschaften (1.125 € pro Jugendlichem) übernehmen</span></li>
@@ -555,7 +566,7 @@ footer a:hover{color:var(--cyan-light)}
       <div class="barometer reveal">
         <div class="row"><span>Konvoi Januar 2027 · Rettungswagen Nr. 19</span><span id="baroVal">0 €</span></div>
         <div class="bar"><i id="baroBar"></i></div>
-        <small>Ein einsatzfähiger Rettungswagen kostet rund 17.000 € · Stand: <span class="proto">Beispielwert</span> – im Livebetrieb live aus dem Spendentool</small>
+        <small>Ein einsatzfähiger Rettungswagen kostet rund 17.000 € · Ziel & Stand: <span class="proto">Platzhalter</span> – im Livebetrieb live aus dem Spendentool</small>
       </div>
     </div>
 
@@ -586,16 +597,16 @@ footer a:hover{color:var(--cyan-light)}
         <button class="bank" data-pay="bank">Überweisung / GiroCode</button>
       </div>
       <div class="bankbox" id="bankbox">
-        <div id="qr">QR-Code wird erzeugt…</div>
+        <div id="qr">GiroCode erscheint, sobald das Konto feststeht</div>
         <div>
-          Kultur.Konvoi gUG (haftungsbeschränkt)<br>
-          IBAN <code>DE70 5005 0201 0200 8543 56</code><br>
-          BIC <code>HELADEF1822</code><br>
+          Kultur.Konvoi e.V.<br>
+          IBAN <code>DE__ ____ ____ ____ ____ __</code> <span class="proto">Konto folgt</span><br>
+          BIC <code>________</code><br>
           Zweck: <code id="bankPurpose">Spende Kultur.Konvoi</code>
           <p class="fineprint" style="margin-top:8px">QR mit der Banking-App scannen – Betrag & Zweck sind schon ausgefüllt.</p>
         </div>
       </div>
-      <p class="fineprint">Bis 300 € genügt dem Finanzamt dein Kontoauszug bzw. PayPal-Beleg. Darüber senden wir die Zuwendungsbestätigung automatisch. <span class="proto">Ziel-Konto final festlegen</span></p>
+      <p class="fineprint">Bis 300 € genügt dem Finanzamt dein Kontoauszug bzw. PayPal-Beleg. Darüber senden wir die Zuwendungsbestätigung automatisch. <span class="proto">Empfänger: Kultur.Konvoi e.V. · Konto folgt</span></p>
     </div>
   </div>
 </section>
@@ -604,6 +615,17 @@ footer a:hover{color:var(--cyan-light)}
 <section class="partners" aria-label="Partner">
   <div class="wrap" style="margin-bottom:32px"><span class="eyebrow">Gemeinsam mit</span></div>
   <div class="logos" id="logos"></div>
+</section>
+
+<!-- ═══ PRESSE ═══ -->
+<section class="press section" id="presse">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">Presse</span><h2 style="margin-top:16px">Darüber wird gesprochen.</h2></div>
+      <p class="lead">Berichte aus Sport, Kultur und Wirtschaft – gepflegt im Backend, neue Artikel per Link.</p>
+    </div>
+    <div class="press-grid" id="pressGrid"></div>
+  </div>
 </section>
 
 <!-- ═══ WER WIR SIND ═══ -->
@@ -617,7 +639,7 @@ footer a:hover{color:var(--cyan-light)}
     </div>
     <div class="who-facts">
       <div class="who-fact"><b>Das Team</b>Ein Kernteam aus drei Menschen, ehrenamtlich und selbstfinanziert – gemeinsam mit unseren Musiker*innen in der Ukraine. Gegründet von Rüdiger Linhof (Sportfreunde Stiller), mitgegründet von Carmen Höfflin.</div>
-      <div class="who-fact"><b>Unser Künstler*innen-Netzwerk <span class="proto">Freigabe klären</span></b>Jan Delay · Soffie · AnnenMayKantereit · Die Toten Hosen · Michael Mittermeier · Marco Pogo · Sportfreunde Stiller · …</div>
+      <div class="who-fact"><b>Unser Künstler*innen-Netzwerk</b>Jan Delay · Soffie · AnnenMayKantereit · Die Toten Hosen · Michael Mittermeier · Marco Pogo · Sportfreunde Stiller · …</div>
       <div class="who-fact"><b>Woher wir kommen</b>2024 haben wir mit Spenden und der Unterstützung prominenter Künstler*innen 18 Rettungswagen und einen Evakuierungsbus in die Ukraine gebracht. Die meisten sind bis heute im Einsatz.</div>
     </div>
   </div>
@@ -660,10 +682,10 @@ footer a:hover{color:var(--cyan-light)}
       <img src="https://kulturkonvoi.com/wp-content/themes/kulturkonvoi/images/logo_kulturkonvoi_white.svg" alt="Kultur.Konvoi" style="height:24px;width:auto;margin-bottom:20px">
       <p>Kultur.Konvoi gUG<br>Kaiserstraße 69 · 60329 Frankfurt am Main<br>office@kultur-konvoi.org</p>
       <p style="font-style:italic;opacity:.7">God gave Rock'n'Roll to us. We give it back.</p>
-      <div class="socials"><a href="https://www.instagram.com/kultur.konvoi/" aria-label="Instagram">IG</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="YouTube">▶</a></div>
+      <div class="socials"><a href="https://www.instagram.com/kultur.konvoi/" aria-label="Instagram">IG</a><a href="https://www.linkedin.com/company/kultur-konvoi" aria-label="LinkedIn">in</a><a href="#" aria-label="YouTube">▶</a></div>
     </div>
     <div><h4>Projekte</h4><a href="#voiceon">VoiceOn</a><a href="#projekte">Mental Health-Camps</a><a href="#projekte">Konvois</a><a href="#events">Events</a></div>
-    <div><h4>Mitmachen</h4><a href="#spenden">Spenden</a><a href="#mitmachen">Ehrenamt</a><a href="#mitmachen">Sponsoring</a><a href="#">Presse</a></div>
+    <div><h4>Mitmachen</h4><a href="#spenden">Spenden</a><a href="#mitmachen">Ehrenamt</a><a href="#mitmachen">Sponsoring</a><a href="#presse">Presse</a></div>
     <div><h4>Info</h4><a href="#ueber-uns">Über uns</a><a href="#">FAQ</a><a href="#">Transparenz</a><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
   </div>
 </footer>
@@ -695,7 +717,7 @@ footer a:hover{color:var(--cyan-light)}
   {"date":"2026-07-25","title":"Noisehausen Festival","where":"Noisehausen","type":"festival"},
   {"date":"2026-08-07","title":"Taubertal Festival","where":"Rothenburg ob der Tauber","type":"festival"},
   {"date":"2026-11-27","title":"„Stayin' Alive“ – VoiceOn.plus","where":"Die Zentrale Notaufnahme, Freiburg – Schalte nach Kharkiv & Kyjiw","type":"konferenz"},
-  {"date":"2027-01-15","month":true,"title":"Rettungswagen-Konvoi","where":"Deutschland → Ukraine · Mitfahren möglich – meldet euch!","type":"camp","cta":"#spenden","ctaLabel":"Konvoi unterstützen"},
+  {"date":"2027-01-15","month":true,"title":"Rettungswagen-Konvoi","where":"Deutschland → Ukraine · genaues Datum folgt · Mitfahren möglich – meldet euch!","type":"camp","placeholder":true,"cta":"#spenden","ctaLabel":"Konvoi unterstützen"},
   {"date":"2027-02-20","title":"VoiceOn im Stadion","where":"Beispiel-Eintrag – hier steht der nächste echte Termin","type":"stadion","example":true,"tickets":"#"},
   {"date":"2027-05-15","end":"2027-05-29","title":"Viertes Mental Health-SurfCamp","where":"Beispiel-Eintrag – Atlantikküste","type":"camp","example":true}
 ]
@@ -703,13 +725,15 @@ footer a:hover{color:var(--cyan-light)}
 <script type="application/json" id="feedData">
 [
   {"src":"ig","date":"2026-11-20","img":"https://kulturkonvoi.com/wp-content/uploads/2025/11/kulturkonvoi_events_hero02.webp","text":"Gänsehaut im Stadion: Tausende Handylichter für eine Live-Schalte aus dem Bunkerstudio.","url":"https://www.instagram.com/kultur.konvoi/"},
-  {"src":"li","date":"2026-11-14","text":"Warum Unternehmen VoiceOn.plus auf ihre Konferenzbühne holen – und was danach in den Teams passiert.","author":"Kultur.Konvoi Team","url":"#"},
+  {"src":"li","date":"2026-11-14","text":"Warum Unternehmen VoiceOn.plus auf ihre Konferenzbühne holen – und was danach in den Teams passiert.","author":"Kultur.Konvoi","url":"https://www.linkedin.com/company/kultur-konvoi"},
   {"src":"ig","date":"2026-05-03","img":"https://kulturkonvoi.com/wp-content/uploads/2025/11/kulturkonvoi_events_mood01.webp","text":"VoiceOn im Borussia-Park: ein ganzes Stadion singt mit der Ukraine.","url":"https://www.instagram.com/p/DJUTyyooROt/"},
   {"src":"pr","date":"2026-04-04","text":"SC Freiburg: Zeichen der Solidarität für die Partnerstadt Lviv – VoiceOn im Europa-Park Stadion.","author":"scfreiburg.com","url":"https://www.scfreiburg.com/aktuell/nachrichten/verein/2025/26/zeichen-der-solidaritaet-fuer-freiburgs-partnerstadt-lviv/"},
   {"src":"ig","date":"2026-05-30","img":"https://kulturkonvoi.com/wp-content/uploads/2025/11/kultur-konvoi_teaser_surfcamp.webp","text":"Camp Nr. 3 ist vorbei. Was bleibt: Wellen, Lachen und das Gefühl „Ich kann. Ich bin. Ich gehöre dazu.“","url":"https://www.instagram.com/kultur.konvoi/"},
-  {"src":"li","date":"2026-10-22","text":"Zwei Live-Schalten in die Ukraine auf einer Finanz-Konferenz: eine Künstlerin, ein Unternehmen im Kriegsgebiet. Wirtschaft trifft Wirklichkeit.","author":"Rüdiger Linhof","url":"#"},
+  {"src":"li","date":"2026-10-22","text":"Zwei Live-Schalten in die Ukraine auf einer Finanz-Konferenz: eine Künstlerin, ein Unternehmen im Kriegsgebiet. Wirtschaft trifft Wirklichkeit.","author":"Kultur.Konvoi","url":"https://www.linkedin.com/company/kultur-konvoi"},
   {"src":"pr","date":"2026-09-01","text":"1. FC Nürnberg: Mit Kultur.Konvoi und VoiceOn – Live-Schalte im Stadionprogramm nach Charkiw.","author":"fcn.de","url":"https://www.fcn.de/news/artikel/mit-kulturkonvoi-und-voiceon-live-schalte-im-stadionprogramm-nach-charkiw"},
   {"src":"ig","date":"2026-11-02","img":"https://kulturkonvoi.com/wp-content/uploads/2025/11/kulturkonvoi_hero_rettungswagen.webp","text":"Der nächste Konvoi startet im Januar 2027. Ein Rettungswagen kostet rund 17.000 € – hilf mit!","url":"https://www.instagram.com/kultur.konvoi/"},
+  {"src":"pr","date":"2025-09-29","text":"Solidaritätsaktion beim VfL-Heimspiel für die Ukraine.","author":"Bochum Journal","url":"https://www.bochum-journal.de/2025/09/29/solidaritaetsaktion-beim-vfl-heimspiel-fuer-die-ukraine/"},
+  {"src":"pr","date":"2026-04-29","text":"„Wenn die Ukraine überlebt, dann haben wir schon vieles geregelt für unsere Zukunft“ – Interview mit Rüdiger Linhof.","author":"Börse am Sonntag","url":"https://www.boerse-am-sonntag.de/lebensart/wenn-die-ukraine-ueberlebt-dann-haben-wir-schon-vieles-geregelt-fuer-unsere-zukunft"},
   {"src":"ig","date":"2025-07-20","text":"VoiceOn beim Pinot & Rock Festival – Musik live aus der Ukraine auf der Festivalbühne.","url":"https://www.instagram.com/reel/DMUkWVRIV-M/"}
 ]
 </script>
@@ -743,7 +767,7 @@ footer a:hover{color:var(--cyan-light)}
     var list=upcoming.filter(function(e){return f==='all'||e.type===f});
     $('#upcoming').innerHTML=list.length?list.map(function(e){var x=d(e.date);return '<article class="event reveal in">'+
       (e.month?'<div class="event-date"><b style="font-size:22px">'+MON[x.getMonth()]+'</b><span>'+x.getFullYear()+'</span></div>':'<div class="event-date"><b>'+x.getDate()+'</b><span>'+MON[x.getMonth()]+' '+String(x.getFullYear()).slice(2)+'</span></div>')+
-      '<div><span class="tag">'+TYPE[e.type]+'</span> '+(e.example?'<span class="proto">Beispiel</span>':'')+'<h3>'+e.title+'</h3><div class="where">'+(e.end?fmt(e.date)+' – '+fmt(e.end)+' · ':'')+e.where+'</div></div>'+
+      '<div><span class="tag">'+TYPE[e.type]+'</span> '+(e.example?'<span class="proto">Beispiel</span>':'')+(e.placeholder?'<span class="proto">Platzhalter</span>':'')+'<h3>'+e.title+'</h3><div class="where">'+(e.end?fmt(e.date)+' – '+fmt(e.end)+' · ':'')+e.where+'</div></div>'+
       '<div class="event-actions"><a class="btn btn-outline" download="kulturkonvoi-event.ics" href="'+ics(e)+'">+ Kalender</a>'+(e.tickets?'<a class="btn btn-dark" href="'+e.tickets+'">Tickets</a>':'')+(e.cta?'<a class="btn btn-donate" href="'+e.cta+'" data-purpose="konvoi">'+e.ctaLabel+'</a>':'')+'</div></article>'}).join('')
       :'<div class="empty">Gerade keine Termine in dieser Kategorie. Newsletter abonnieren – wir sagen Bescheid.</div>';
   }
@@ -755,7 +779,7 @@ footer a:hover{color:var(--cyan-light)}
   /* Hero: nächstes Event + Countdown */
   var next=upcoming[0], nc=$('#nextCard');
   if(next){
-    nc.innerHTML='<div class="live"><span class="dot"></span>Nächster Termin '+(next.example?'<span class="proto">Beispiel</span>':'')+'</div><h3>'+next.title+'</h3><div class="meta">'+(next.month?'Januar '+d(next.date).getFullYear():fmt(next.date))+' · '+next.where+'</div>'+
+    nc.innerHTML='<div class="live"><span class="dot"></span>Nächster Termin '+(next.example?'<span class="proto">Beispiel</span>':'')+(next.placeholder?'<span class="proto">Platzhalter</span>':'')+'</div><h3>'+next.title+'</h3><div class="meta">'+(next.month?'Januar '+d(next.date).getFullYear():fmt(next.date))+' · '+next.where+'</div>'+
       '<div class="countdown"><div><b id="cdD">0</b><span>Tage</span></div><div><b id="cdH">0</b><span>Std</span></div><div><b id="cdM">0</b><span>Min</span></div><div><b id="cdS">0</b><span>Sek</span></div></div>'+
       '<a class="btn btn-light" style="width:100%;justify-content:center" href="#events">Alle Termine</a>';
     var target=(next.month?new Date(d(next.date).getFullYear(),d(next.date).getMonth(),1):d(next.date)).getTime()+(next.month?0:18*3600e3);
@@ -780,6 +804,17 @@ footer a:hover{color:var(--cyan-light)}
   }
   renderWall('all');
   $$('#srcFilters .chip').forEach(function(c){c.onclick=function(){$$('#srcFilters .chip').forEach(function(x){x.classList.remove('active')});c.classList.add('active');renderWall(c.dataset.s)}});
+
+  /* Presse – echte Berichte (aus der Canva-Übersicht, Seite „Pressestimmen“) */
+  var PRESS=[['ARD Mediathek · BR','puzzle: Grenzenlos','https://www.ardmediathek.de/video/puzzle/grenzenlos/br/Y3JpZDovL2JyLmRlL2Jyb2FkY2FzdC9GMjAyNVdPMDA4OTEzQTA','Ansehen'],
+    ['egoFM','Support für Ukraine: Worum’s bei #OneVoice vom Kultur.Konvoi geht','https://www.egofm.de/radiowelt/one-voice-ukraine-support','Lesen'],
+    ['Börse am Sonntag','Interview mit Rüdiger Linhof zum Kultur.Konvoi beim Ludwig-Erhard-Gipfel','https://www.boerse-am-sonntag.de/lebensart/wenn-die-ukraine-ueberlebt-dann-haben-wir-schon-vieles-geregelt-fuer-unsere-zukunft','Lesen'],
+    ['kicker','Freiburg zeigt Solidarität mit der Ukraine','https://www.kicker.at/freiburg-zeigt-solidaritaet-mit-der-ukraine-1088737/artikel','Lesen'],
+    ['Bochum Journal','Solidaritätsaktion beim VfL-Heimspiel für die Ukraine','https://www.bochum-journal.de/2025/09/29/solidaritaetsaktion-beim-vfl-heimspiel-fuer-die-ukraine/','Lesen'],
+    ['Media Sportservice','VfL Bochum 1848 setzt Zeichen der Solidarität mit Ukraine','https://www.media-sportservice.de/2025/09/28/vfl-bochum-1848-setzt-zeichen-der-solidaritaet-mit-ukraine/','Lesen'],
+    ['esb-online','Wenn Sport gesellschaftliche Verantwortung sichtbar macht','https://www.esb-online.com/artikel/wenn-sport-gesellschaftliche-verantwortung-sichtbar-macht/','Lesen'],
+    ['Sportschau · SWR','VoiceOn bei den Gladiators Trier','https://www.sportschau.de/regional/swr/swr-gladiators-trier-verlieren-knapp-gegen-heidelberg-100.html','Ansehen']];
+  $('#pressGrid').innerHTML=PRESS.map(function(x){return '<a class="press-card" href="'+x[2]+'" target="_blank" rel="noopener"><div><small>'+x[0]+'</small><h3>'+x[1]+'</h3></div><span>'+x[3]+' →</span></a>'}).join('');
 
   /* VoiceOn-Formate */
   $$('#fmtTabs button').forEach(function(b){b.onclick=function(){$$('#fmtTabs button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');$$('.fmt').forEach(function(f){f.classList.toggle('active',f.dataset.t===b.dataset.t)})}});
@@ -809,7 +844,7 @@ footer a:hover{color:var(--cyan-light)}
   }
   function hint(){
     var a=st.amount||0;
-    $('#impactHint').innerHTML=a?('<b>'+a.toLocaleString('de-DE')+' €'+(st.freq==='monthly'?' im Monat':'')+'</b> '+impactText(a)):'Betrag wählen';
+    $('#impactHint').innerHTML=a?('<b>'+a.toLocaleString('de-DE')+' €'+(st.freq==='monthly'?' im Monat':'')+'</b> '+impactText(a)+(st.purpose==='konvoi'||st.purpose==='camp'?' <span class="proto">Platzhalter</span>':'')):'Betrag wählen';
     $('#bankPurpose').textContent=PURPOSE[st.purpose];
     if($('#bankbox').classList.contains('show')) qr();
   }
@@ -829,7 +864,10 @@ footer a:hover{color:var(--cyan-light)}
 
   /* GiroCode (EPC-QR): Banking-App füllt IBAN, Betrag und Zweck automatisch */
   function qr(){
-    var epc=['BCD','002','1','SCT','HELADEF1822','Kultur.Konvoi gUG','DE70500502010200854356','EUR'+(st.amount||0).toFixed(2),'','',PURPOSE[st.purpose]].join('\n');
+    // Empfänger: Kultur.Konvoi e.V. – IBAN/BIC eintragen, sobald das Konto feststeht
+    var BANK={name:'Kultur.Konvoi e.V.',iban:'',bic:''};
+    if(!BANK.iban){$('#qr').textContent='GiroCode erscheint, sobald das Konto feststeht';return}
+    var epc=['BCD','002','1','SCT',BANK.bic,BANK.name,BANK.iban,'EUR'+(st.amount||0).toFixed(2),'','',PURPOSE[st.purpose]].join('\n');
     if(!window.qrcode){
       var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';
       s.onload=qr;s.onerror=function(){$('#qr').textContent='GiroCode (QR) – im Livebetrieb lokal erzeugt'};document.head.appendChild(s);return;
